@@ -1,0 +1,32 @@
+<section class="wg-section wg-section--padded">
+  <div class="wg-container wg-page-narrow">
+    <p class="wg-eyebrow">Willa Grey Boutique</p>
+    <h1 class="wg-collection-title">{{ page.title | escape }}</h1>
+    <div class="wg-page-content rte">
+      {%- if page.content != blank -%}
+        {{ page.content }}
+      {%- else -%}
+        {%- assign handle_lower = page.handle | downcase -%}
+        {%- if handle_lower contains 'shipping' -%}
+          <p>All orders placed through Willa Grey Boutique are thoughtfully wrapped in archival tissue and dispatched from our fulfillment studio within 1&ndash;2 business days.</p>
+          <h3>Domestic Delivery</h3>
+          <p>Complimentary standard shipping is offered on all orders over ${{ settings.free_shipping_threshold | default: 250 }}. Express 2-day delivery is available at checkout.</p>
+        {%- elsif handle_lower contains 'return' -%}
+          <p>We want every Willa Grey silhouette to feel effortless in your wardrobe. Unworn items with original tags and garment seals intact are eligible for return or exchange within 14 days of delivery.</p>
+          <h3>How to Initiate a Return</h3>
+          <p>Visit our Client Concierge page with your order number and our styling team will provide a prepaid return label within 24 hours.</p>
+        {%- else -%}
+          <p>Willa Grey Boutique was founded with a quiet ambition: to bring fluid, romantic silhouettes and heirloom-quality fabrics to the modern wardrobe.</p>
+          <p>Launching in July 2027, our seasonal edits pair luminous ivory and warm taupe tailoring with signature deep burgundy evening pieces designed to linger in your closet for years.</p>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial Page",
+  "settings": []
+}
+{% endschema %}

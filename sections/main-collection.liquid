@@ -1,0 +1,194 @@
+{%- liquid
+  assign sort_by = collection.sort_by | default: collection.default_sort_by
+  assign current_handle = collection.handle
+-%}
+
+<section class="wg-collection-header">
+  <div class="wg-container">
+    <nav class="wg-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span>/</span>
+      <span>{{ collection.title | escape }}</span>
+    </nav>
+
+    <div class="wg-collection-header__row">
+      <div>
+        <p class="wg-eyebrow">Willa Grey Collection</p>
+        <h1 class="wg-collection-title">{{ collection.title | escape }}</h1>
+        {%- if collection.description != blank -%}
+          <div class="wg-collection-desc rte">{{ collection.description }}</div>
+        {%- endif -%}
+      </div>
+      <p class="wg-collection-count">{{ 'collections.items_count' | t: count: collection.products_count }}</p>
+    </div>
+
+    <div class="wg-collection-pills" aria-label="Quick category switch">
+      <a href="{{ routes.all_products_collection_url }}" class="wg-pill-link{% if current_handle == 'all' %} is-active{% endif %}">{{ 'collections.all' | t }}</a>
+      <a href="{{ routes.collections_url }}/dresses" class="wg-pill-link{% if current_handle == 'dresses' %} is-active{% endif %}">{{ 'navigation.dresses' | t }}</a>
+      <a href="{{ routes.collections_url }}/tops" class="wg-pill-link{% if current_handle == 'tops' %} is-active{% endif %}">{{ 'navigation.tops' | t }}</a>
+      <a href="{{ routes.collections_url }}/denim" class="wg-pill-link{% if current_handle == 'denim' %} is-active{% endif %}">{{ 'navigation.denim' | t }}</a>
+      <a href="{{ routes.collections_url }}/sets" class="wg-pill-link{% if current_handle == 'sets' %} is-active{% endif %}">{{ 'navigation.sets' | t }}</a>
+      <a href="{{ routes.collections_url }}/outerwear" class="wg-pill-link{% if current_handle == 'outerwear' %} is-active{% endif %}">{{ 'navigation.outerwear' | t }}</a>
+      <a href="{{ routes.collections_url }}/shoes" class="wg-pill-link{% if current_handle == 'shoes' %} is-active{% endif %}">{{ 'navigation.shoes' | t }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="wg-section wg-section--collection">
+  <div class="wg-container">
+    <div class="wg-toolbar">
+      <button type="button" class="wg-btn wg-btn--outline wg-btn--sm wg-filter-mobile-btn" data-filter-toggle>
+        {% render 'icon', name: 'filter' %}
+        <span>{{ 'collections.filter' | t }}</span>
+      </button>
+
+      <div class="wg-toolbar__active">
+        {%- for filter in collection.filters -%}
+          {%- for value in filter.active_values -%}
+            <a href="{{ value.url_to_remove }}" class="wg-active-filter">
+              {{ value.label | escape }} &times;
+            </a>
+          {%- endfor -%}
+          {%- if filter.type == 'price_range' -%}
+            {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+              <a href="{{ filter.url_to_remove }}" class="wg-active-filter">
+                {{ filter.min_value.value | default: 0 | money_without_trailing_zeros }} &ndash;
+                {{ filter.max_value.value | default: filter.range_max | money_without_trailing_zeros }} &times;
+              </a>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      <div class="wg-sort">
+        <label for="SortBy" class="wg-sort__label">{{ 'collections.sort_by' | t }}</label>
+        <select id="SortBy" class="wg-select" data-collection-sort>
+          {%- for option in collection.sort_options -%}
+            <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected="selected"{% endif %}>
+              {{ option.name | escape }}
+            </option>
+          {%- endfor -%}
+        </select>
+      </div>
+    </div>
+
+    <div class="wg-collection-layout">
+      {%- if collection.filters.size > 0 -%}
+        <aside class="wg-filters" data-filter-panel aria-label="Product filters">
+          <div class="wg-filters__mobile-head">
+            <span>{{ 'collections.filter' | t }}</span>
+            <button type="button" class="wg-icon-btn" data-filter-toggle aria-label="{{ 'general.accessibility.close' | t }}">
+              {% render 'icon', name: 'close' %}
+            </button>
+          </div>
+
+          <form class="wg-filters__form" data-filter-form>
+            {%- for filter in collection.filters -%}
+              <details class="wg-filter-group" open>
+                <summary class="wg-filter-group__summary">
+                  <span>{{ filter.label | escape }}</span>
+                  {% render 'icon', name: 'chevron' %}
+                </summary>
+                <div class="wg-filter-group__body">
+                  {%- case filter.type -%}
+                    {%- when 'boolean', 'list' -%}
+                      <ul class="wg-filter-list">
+                        {%- for value in filter.values -%}
+                          <li>
+                            <label class="wg-check">
+                              <input
+                                type="checkbox"
+                                name="{{ value.param_name }}"
+                                value="{{ value.value }}"
+                                {% if value.active %}checked{% endif %}
+                                {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                              >
+                              <span>{{ value.label | escape }} ({{ value.count }})</span>
+                            </label>
+                          </li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- when 'price_range' -%}
+                      <div class="wg-price-range">
+                        <div>
+                          <label for="FilterMin-{{ forloop.index }}">Min</label>
+                          <input
+                            id="FilterMin-{{ forloop.index }}"
+                            name="{{ filter.min_value.param_name }}"
+                            type="number"
+                            min="0"
+                            max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                            {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                            placeholder="0"
+                            class="wg-input wg-input--sm"
+                          >
+                        </div>
+                        <div>
+                          <label for="FilterMax-{{ forloop.index }}">Max</label>
+                          <input
+                            id="FilterMax-{{ forloop.index }}"
+                            name="{{ filter.max_value.param_name }}"
+                            type="number"
+                            min="0"
+                            max="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                            {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                            placeholder="{{ filter.range_max | money_without_currency | replace: ',', '' }}"
+                            class="wg-input wg-input--sm"
+                          >
+                        </div>
+                      </div>
+                  {%- endcase -%}
+                </div>
+              </details>
+            {%- endfor -%}
+
+            <div class="wg-filters__actions">
+              <button type="submit" class="wg-btn wg-btn--primary wg-btn--full wg-btn--sm">
+                {{ 'collections.apply' | t }}
+              </button>
+              <a href="{{ collection.url }}" class="wg-link-muted">{{ 'collections.clear_all' | t }}</a>
+            </div>
+          </form>
+        </aside>
+      {%- endif -%}
+
+      <div class="wg-collection-grid-wrap">
+        {%- paginate collection.products by 12 -%}
+          {%- if collection.products.size > 0 -%}
+            <div class="wg-product-grid wg-product-grid--3">
+              {%- for product in collection.products -%}
+                {%- assign is_eager = false -%}
+                {%- if forloop.index <= 3 -%}{%- assign is_eager = true -%}{%- endif -%}
+                {% render 'product-card', product: product, eager: is_eager %}
+              {%- endfor -%}
+            </div>
+
+            {%- if paginate.pages > 1 -%}
+              <nav class="wg-pagination" aria-label="Pagination">
+                {%- if paginate.previous -%}
+                  <a href="{{ paginate.previous.url }}" class="wg-pagination__link">&larr; Previous</a>
+                {%- endif -%}
+                <span class="wg-pagination__info">Page {{ paginate.current_page }} of {{ paginate.pages }}</span>
+                {%- if paginate.next -%}
+                  <a href="{{ paginate.next.url }}" class="wg-pagination__link">Next &rarr;</a>
+                {%- endif -%}
+              </nav>
+            {%- endif -%}
+          {%- else -%}
+            <div class="wg-empty-state">
+              <p>{{ 'collections.empty' | t }}</p>
+              <a href="{{ collection.url }}" class="wg-btn wg-btn--outline">{{ 'collections.clear_all' | t }}</a>
+            </div>
+          {%- endif -%}
+        {%- endpaginate -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Main Collection",
+  "settings": []
+}
+{% endschema %}

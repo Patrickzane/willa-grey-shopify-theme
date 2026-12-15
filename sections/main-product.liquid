@@ -1,0 +1,265 @@
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign featured_media = current_variant.featured_media | default: product.featured_media
+  assign primary_collection = product.collections.first | default: collections['all']
+-%}
+
+<section class="wg-pdp" data-product-section>
+  <div class="wg-container">
+    <nav class="wg-breadcrumb" aria-label="Breadcrumb">
+      <a href="{{ routes.root_url }}">Home</a>
+      <span>/</span>
+      {%- if primary_collection != blank -%}
+        <a href="{{ primary_collection.url }}">{{ primary_collection.title | escape }}</a>
+        <span>/</span>
+      {%- endif -%}
+      <span>{{ product.title | escape }}</span>
+    </nav>
+
+    <div class="wg-pdp__layout">
+      <div class="wg-pdp__gallery">
+        <div class="wg-pdp__main-media">
+          {%- if featured_media != blank -%}
+            <img
+              src="{{ featured_media | image_url: width: 1200 }}"
+              alt="{{ featured_media.alt | default: product.title | escape }}"
+              width="960"
+              height="1280"
+              loading="eager"
+              data-pdp-main-img
+            >
+          {%- elsif product.featured_image != blank -%}
+            <img
+              src="{{ product.featured_image | image_url: width: 1200 }}"
+              alt="{{ product.title | escape }}"
+              width="960"
+              height="1280"
+              loading="eager"
+              data-pdp-main-img
+            >
+          {%- else -%}
+            <img
+              src="{{ 'wg-prod-camille-ivory.jpg' | asset_url }}"
+              alt="{{ product.title | escape }}"
+              width="960"
+              height="1280"
+              loading="eager"
+              data-pdp-main-img
+            >
+          {%- endif -%}
+        </div>
+
+        {%- if product.media.size > 1 -%}
+          <div class="wg-pdp__thumbs">
+            {%- for media in product.media -%}
+              <button
+                type="button"
+                class="wg-pdp__thumb{% if media.id == featured_media.id %} is-active{% endif %}"
+                data-pdp-thumb="{{ media | image_url: width: 1200 }}"
+                data-media-id="{{ media.id }}"
+                aria-label="View image {{ forloop.index }}"
+              >
+                <img
+                  src="{{ media | image_url: width: 280 }}"
+                  alt="{{ media.alt | default: product.title | escape }}"
+                  width="180"
+                  height="240"
+                  loading="lazy"
+                >
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <div class="wg-pdp__buybox">
+        <div class="wg-pdp__sticky">
+          <p class="wg-eyebrow">{{ product.vendor | default: 'Willa Grey' }}</p>
+          <h1 class="wg-pdp__title">{{ product.title | escape }}</h1>
+
+          <div class="wg-pdp__price" data-pdp-price>
+            {%- if current_variant.compare_at_price > current_variant.price -%}
+              <span class="wg-price-compare">{{ current_variant.compare_at_price | money_without_trailing_zeros }}</span>
+            {%- endif -%}
+            <span data-pdp-price-val>{{ current_variant.price | money_without_trailing_zeros }}</span>
+          </div>
+
+          {%- form 'product', product, id: 'ProductBuyForm', class: 'wg-pdp__form', data-product-form: '' -%}
+            <input type="hidden" name="id" value="{{ current_variant.id }}" data-variant-id>
+
+            {%- unless product.has_only_default_variant -%}
+              {%- for option in product.options_with_values -%}
+                {%- assign opt_lower = option.name | downcase -%}
+                {%- assign is_color = false -%}
+                {%- if opt_lower == 'color' or opt_lower == 'colour' or opt_lower == 'shade' -%}
+                  {%- assign is_color = true -%}
+                {%- endif -%}
+
+                <fieldset class="wg-option-group" data-option-index="{{ forloop.index0 }}">
+                  <legend class="wg-option-group__label">
+                    <span>{{ option.name | escape }}</span>
+                    <strong data-option-selected-label="{{ forloop.index0 }}">{{ option.selected_value | escape }}</strong>
+                  </legend>
+
+                  {%- if is_color -%}
+                    <div class="wg-swatches">
+                      {%- for value in option.values -%}
+                        {%- liquid
+                          assign val_lower = value | downcase | strip
+                          case val_lower
+                            when 'ivory', 'alabaster', 'ecru', 'white'
+                              assign hex = '#F4EFE4'
+                            when 'cream', 'linen'
+                              assign hex = '#EDE4D3'
+                            when 'taupe', 'warm taupe', 'stone'
+                              assign hex = '#B4A292'
+                            when 'champagne', 'sand', 'oat'
+                              assign hex = '#D6C4B0'
+                            when 'burgundy', 'wine', 'mulberry', 'oxblood'
+                              assign hex = '#5E1F2A'
+                            when 'espresso', 'chocolate', 'cocoa'
+                              assign hex = '#3D2B24'
+                            when 'noir', 'black'
+                              assign hex = '#1E1B1A'
+                            else
+                              assign hex = '#C7B8A9'
+                          endcase
+                        -%}
+                        <label class="wg-swatch-opt" title="{{ value | escape }}">
+                          <input
+                            type="radio"
+                            name="option-{{ forloop.parentloop.index0 }}"
+                            value="{{ value | escape }}"
+                            data-option-input="{{ forloop.parentloop.index0 }}"
+                            {% if option.selected_value == value %}checked{% endif %}
+                          >
+                          <span class="wg-swatch-opt__circle" style="background-color: {{ hex }};"></span>
+                        </label>
+                      {%- endfor -%}
+                    </div>
+                  {%- else -%}
+                    <div class="wg-size-pills">
+                      {%- for value in option.values -%}
+                        <label class="wg-size-pill">
+                          <input
+                            type="radio"
+                            name="option-{{ forloop.parentloop.index0 }}"
+                            value="{{ value | escape }}"
+                            data-option-input="{{ forloop.parentloop.index0 }}"
+                            {% if option.selected_value == value %}checked{% endif %}
+                          >
+                          <span>{{ value | escape }}</span>
+                        </label>
+                      {%- endfor -%}
+                    </div>
+                  {%- endif -%}
+                </fieldset>
+              {%- endfor -%}
+            {%- endunless -%}
+
+            <div class="wg-pdp__submit-wrap">
+              <button
+                type="submit"
+                class="wg-btn wg-btn--primary wg-btn--full"
+                data-add-to-bag
+                {% unless current_variant.available %}disabled{% endunless %}
+              >
+                {%- if current_variant.available -%}
+                  {{ 'products.add_to_bag' | t }}
+                {%- else -%}
+                  {{ 'products.sold_out' | t }}
+                {%- endif -%}
+              </button>
+              <p class="wg-pdp__shipping-note">Complimentary shipping on orders over ${{ settings.free_shipping_threshold | default: 250 }}.</p>
+            </div>
+          {%- endform -%}
+
+          <div class="wg-accordions">
+            <details class="wg-accordion" open>
+              <summary class="wg-accordion__trigger">
+                <span>{{ 'products.description' | t }}</span>
+                {% render 'icon', name: 'chevron' %}
+              </summary>
+              <div class="wg-accordion__content rte">
+                {%- if product.description != blank -%}
+                  {{ product.description }}
+                {%- else -%}
+                  <p>Cut on the bias for a fluid, sculptural drape. Finished with French seams and subtle tonal lining for effortless elegance from day to evening.</p>
+                {%- endif -%}
+              </div>
+            </details>
+
+            <details class="wg-accordion">
+              <summary class="wg-accordion__trigger">
+                <span>{{ 'products.size_guide' | t }}</span>
+                {% render 'icon', name: 'chevron' %}
+              </summary>
+              <div class="wg-accordion__content">
+                <p class="wg-fit-note">Fits true to size. Model is 5&apos;9&quot; (175 cm) and wears size S.</p>
+                <table class="wg-size-table">
+                  <thead>
+                    <tr>
+                      <th>Size</th>
+                      <th>US</th>
+                      <th>Bust</th>
+                      <th>Waist</th>
+                      <th>Hip</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr><td>XS</td><td>0&ndash;2</td><td>32&quot;</td><td>25&quot;</td><td>35&quot;</td></tr>
+                    <tr><td>S</td><td>4&ndash;6</td><td>34&quot;</td><td>27&quot;</td><td>37&quot;</td></tr>
+                    <tr><td>M</td><td>8&ndash;10</td><td>36&quot;</td><td>29&quot;</td><td>39&quot;</td></tr>
+                    <tr><td>L</td><td>12</td><td>38.5&quot;</td><td>31.5&quot;</td><td>41.5&quot;</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
+
+            <details class="wg-accordion">
+              <summary class="wg-accordion__trigger">
+                <span>{{ 'products.shipping_returns' | t }}</span>
+                {% render 'icon', name: 'chevron' %}
+              </summary>
+              <div class="wg-accordion__content">
+                <p>Orders ship within 1&ndash;2 business days with insured tracking. Complimentary domestic shipping on orders over ${{ settings.free_shipping_threshold | default: 250 }}.</p>
+                <p>Unworn garments with original tags attached may be returned or exchanged within 14 days of delivery.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {%- if primary_collection != blank and primary_collection.products_count > 1 -%}
+      <div class="wg-pdp__related">
+        <div class="wg-section-head">
+          <div>
+            <p class="wg-eyebrow">Styled Alongside</p>
+            <h2 class="wg-heading">{{ 'products.related_title' | t }}</h2>
+          </div>
+        </div>
+        <div class="wg-product-grid wg-product-grid--4">
+          {%- assign shown = 0 -%}
+          {%- for rel in primary_collection.products -%}
+            {%- if rel.id != product.id and shown < 4 -%}
+              {% render 'product-card', product: rel %}
+              {%- assign shown = shown | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <script type="application/json" data-product-variants>
+    {{ product.variants | json }}
+  </script>
+</section>
+
+{% schema %}
+{
+  "name": "Product Detail",
+  "settings": []
+}
+{% endschema %}

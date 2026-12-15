@@ -1,0 +1,93 @@
+{
+  "general": {
+    "accessibility": {
+      "skip_to_content": "Skip to content",
+      "close": "Close",
+      "menu": "Menu",
+      "search": "Search",
+      "cart": "Shopping Bag"
+    },
+    "search": {
+      "title": "Search the Collection",
+      "placeholder": "Search dresses, silk, coats...",
+      "submit": "Search",
+      "no_results": "No pieces matched \"{{ terms }}\". Explore our newest arrivals below.",
+      "results_count": "{{ count }} pieces found for \"{{ terms }}\""
+    },
+    "404": {
+      "eyebrow": "Page Not Found",
+      "title": "This silhouette has moved.",
+      "body": "The page you are looking for may have been archived or renamed ahead of our July 2027 launch.",
+      "cta": "Return to Boutique"
+    },
+    "password": {
+      "eyebrow": "Private Preview · Launching July 2027",
+      "title": "Willa Grey Boutique",
+      "body": "Our curated collection of elevated feminine silhouettes arrives Summer 2027. Enter your preview passcode or join the waitlist below.",
+      "label": "Storefront Passcode",
+      "placeholder": "Enter passcode",
+      "submit": "Enter Boutique",
+      "waitlist_title": "Join the Private Preview List",
+      "waitlist_success": "Thank you. You are on the Willa Grey private preview list."
+    }
+  },
+  "navigation": {
+    "dresses": "Dresses",
+    "tops": "Tops",
+    "denim": "Denim",
+    "sets": "Sets",
+    "outerwear": "Outerwear",
+    "shoes": "Shoes",
+    "about": "About",
+    "account": "Account",
+    "bag": "Bag"
+  },
+  "collections": {
+    "title": "Collections",
+    "all": "All Pieces",
+    "items_count": "{{ count }} pieces",
+    "filter": "Filter",
+    "clear_all": "Clear all",
+    "apply": "Apply Filters",
+    "sort_by": "Sort by",
+    "empty": "No pieces match the selected filters."
+  },
+  "products": {
+    "add_to_bag": "Add to Bag",
+    "sold_out": "Sold Out",
+    "unavailable": "Unavailable",
+    "adding": "Adding...",
+    "added": "Added to Bag",
+    "new_arrival": "New Arrival",
+    "size_guide": "Size & Fit Guide",
+    "description": "Description & Fabrication",
+    "shipping_returns": "Shipping & Returns",
+    "related_title": "Complete the Look",
+    "more_colors": "+{{ count }} shades"
+  },
+  "cart": {
+    "title": "Your Shopping Bag",
+    "empty": "Your shopping bag is currently empty.",
+    "continue_shopping": "Explore New Arrivals",
+    "subtotal": "Subtotal",
+    "taxes_note": "Taxes, shipping, and duties calculated at checkout.",
+    "checkout": "Proceed to Checkout",
+    "view_bag": "View Full Bag",
+    "remove": "Remove",
+    "free_shipping_progress": "You are {{ amount }} away from complimentary shipping.",
+    "free_shipping_unlocked": "You have unlocked complimentary shipping."
+  },
+  "contact": {
+    "name": "Full Name",
+    "email": "Email Address",
+    "subject": "Inquiry Topic",
+    "message": "Message",
+    "submit": "Send Inquiry",
+    "success": "Thank you for reaching out. Our client concierge will respond within 24 business hours."
+  },
+  "newsletter": {
+    "email_placeholder": "Enter your email address",
+    "submit": "Join List",
+    "success": "Welcome to Willa Grey. Your early-access invitation is confirmed."
+  }
+}

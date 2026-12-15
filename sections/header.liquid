@@ -1,0 +1,129 @@
+{%- liquid
+  assign nav_menu = linklists[section.settings.menu]
+-%}
+
+<header class="wg-header" data-header>
+  <div class="wg-container wg-header__inner">
+    <div class="wg-header__left">
+      <button
+        type="button"
+        class="wg-icon-btn wg-header__mobile-toggle"
+        data-mobile-nav-open
+        aria-label="{{ 'general.accessibility.menu' | t }}"
+      >
+        {% render 'icon', name: 'menu' %}
+      </button>
+
+      <nav class="wg-nav wg-nav--desktop" aria-label="Primary categories">
+        {%- if nav_menu != blank and nav_menu.links.size > 0 -%}
+          {%- for link in nav_menu.links limit: 4 -%}
+            <a href="{{ link.url }}" class="wg-nav__link{% if link.active %} is-active{% endif %}">
+              {{ link.title | escape }}
+            </a>
+          {%- endfor -%}
+        {%- else -%}
+          <a href="{{ routes.collections_url }}/dresses" class="wg-nav__link">{{ 'navigation.dresses' | t }}</a>
+          <a href="{{ routes.collections_url }}/tops" class="wg-nav__link">{{ 'navigation.tops' | t }}</a>
+          <a href="{{ routes.collections_url }}/denim" class="wg-nav__link">{{ 'navigation.denim' | t }}</a>
+          <a href="{{ routes.collections_url }}/sets" class="wg-nav__link">{{ 'navigation.sets' | t }}</a>
+        {%- endif -%}
+      </nav>
+    </div>
+
+    <a href="{{ routes.root_url }}" class="wg-logo">
+      {{ section.settings.logo_text | default: 'WILLA GREY' }}
+    </a>
+
+    <div class="wg-header__right">
+      <nav class="wg-nav wg-nav--desktop" aria-label="Secondary navigation">
+        {%- if nav_menu != blank and nav_menu.links.size > 4 -%}
+          {%- for link in nav_menu.links offset: 4 limit: 3 -%}
+            <a href="{{ link.url }}" class="wg-nav__link{% if link.active %} is-active{% endif %}">
+              {{ link.title | escape }}
+            </a>
+          {%- endfor -%}
+        {%- else -%}
+          <a href="{{ routes.collections_url }}/outerwear" class="wg-nav__link">{{ 'navigation.outerwear' | t }}</a>
+          <a href="{{ routes.collections_url }}/shoes" class="wg-nav__link">{{ 'navigation.shoes' | t }}</a>
+          <a href="/pages/about" class="wg-nav__link">{{ 'navigation.about' | t }}</a>
+        {%- endif -%}
+      </nav>
+
+      <div class="wg-header__actions">
+        <a href="{{ routes.search_url }}" class="wg-icon-btn" aria-label="{{ 'general.accessibility.search' | t }}">
+          {% render 'icon', name: 'search' %}
+        </a>
+        {%- if shop.customer_accounts_enabled -%}
+          <a href="{{ routes.account_url }}" class="wg-nav__link wg-header__account">
+            {{ 'navigation.account' | t }}
+          </a>
+        {%- endif -%}
+        <button
+          type="button"
+          class="wg-bag-btn"
+          data-cart-open
+          aria-label="{{ 'general.accessibility.cart' | t }}"
+        >
+          {% render 'icon', name: 'bag' %}
+          <span class="wg-bag-btn__label">{{ 'navigation.bag' | t }}</span>
+          <span class="wg-bag-btn__count" data-cart-count>{{ cart.item_count }}</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="wg-drawer-backdrop" data-mobile-nav-backdrop aria-hidden="true"></div>
+<nav
+  class="wg-drawer wg-drawer--left"
+  data-mobile-nav
+  aria-label="Mobile navigation"
+  aria-hidden="true"
+>
+  <div class="wg-drawer__header">
+    <span class="wg-logo wg-logo--sm">{{ section.settings.logo_text | default: 'WILLA GREY' }}</span>
+    <button type="button" class="wg-icon-btn" data-mobile-nav-close aria-label="{{ 'general.accessibility.close' | t }}">
+      {% render 'icon', name: 'close' %}
+    </button>
+  </div>
+  <div class="wg-mobile-nav__links">
+    {%- if nav_menu != blank and nav_menu.links.size > 0 -%}
+      {%- for link in nav_menu.links -%}
+        <a href="{{ link.url }}" class="wg-mobile-nav__item">{{ link.title | escape }}</a>
+      {%- endfor -%}
+    {%- else -%}
+      <a href="{{ routes.all_products_collection_url }}" class="wg-mobile-nav__item">{{ 'collections.all' | t }}</a>
+      <a href="{{ routes.collections_url }}/dresses" class="wg-mobile-nav__item">{{ 'navigation.dresses' | t }}</a>
+      <a href="{{ routes.collections_url }}/tops" class="wg-mobile-nav__item">{{ 'navigation.tops' | t }}</a>
+      <a href="{{ routes.collections_url }}/denim" class="wg-mobile-nav__item">{{ 'navigation.denim' | t }}</a>
+      <a href="{{ routes.collections_url }}/sets" class="wg-mobile-nav__item">{{ 'navigation.sets' | t }}</a>
+      <a href="{{ routes.collections_url }}/outerwear" class="wg-mobile-nav__item">{{ 'navigation.outerwear' | t }}</a>
+      <a href="{{ routes.collections_url }}/shoes" class="wg-mobile-nav__item">{{ 'navigation.shoes' | t }}</a>
+    {%- endif -%}
+    <div class="wg-mobile-nav__divider"></div>
+    <a href="/pages/about" class="wg-mobile-nav__sub">About Willa Grey</a>
+    <a href="/pages/contact" class="wg-mobile-nav__sub">Client Concierge</a>
+    <a href="/pages/shipping" class="wg-mobile-nav__sub">Shipping Policy</a>
+    <a href="/pages/returns" class="wg-mobile-nav__sub">Returns &amp; Exchanges</a>
+  </div>
+</nav>
+
+{% schema %}
+{
+  "name": "Header",
+  "settings": [
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Brand Wordmark",
+      "default": "WILLA GREY"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Navigation Menu",
+      "default": "main-menu"
+    }
+  ]
+}
+{% endschema %}

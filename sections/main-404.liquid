@@ -1,0 +1,15 @@
+<section class="wg-section wg-section--padded">
+  <div class="wg-container wg-page-narrow wg-center">
+    <p class="wg-eyebrow">{{ 'general.404.eyebrow' | t }}</p>
+    <h1 class="wg-collection-title">{{ 'general.404.title' | t }}</h1>
+    <p class="wg-page-lead">{{ 'general.404.body' | t }}</p>
+    <a href="{{ routes.root_url }}" class="wg-btn wg-btn--primary">{{ 'general.404.cta' | t }}</a>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "404 Not Found",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,67 @@
+<section class="wg-section wg-section--padded">
+  <div class="wg-container wg-cart-page">
+    <p class="wg-eyebrow">Willa Grey Boutique</p>
+    <h1 class="wg-collection-title">{{ 'cart.title' | t }}</h1>
+
+    {%- if cart.item_count == 0 -%}
+      <div class="wg-empty-state">
+        <p>{{ 'cart.empty' | t }}</p>
+        <a href="{{ routes.all_products_collection_url }}" class="wg-btn wg-btn--primary">{{ 'cart.continue_shopping' | t }}</a>
+      </div>
+    {%- else -%}
+      <form action="{{ routes.cart_url }}" method="post" novalidate class="wg-cart-page__form">
+        <div class="wg-cart-page__items">
+          {%- for item in cart.items -%}
+            <div class="wg-cart-item">
+              <a href="{{ item.url }}" class="wg-cart-item__img-wrap">
+                {%- if item.image -%}
+                  <img src="{{ item.image | image_url: width: 240 }}" alt="{{ item.title | escape }}" width="90" height="120" loading="lazy">
+                {%- endif -%}
+              </a>
+              <div class="wg-cart-item__info">
+                <div class="wg-cart-item__top">
+                  <a href="{{ item.url }}" class="wg-cart-item__title">{{ item.product.title }}</a>
+                  <span class="wg-cart-item__price">{{ item.final_line_price | money_without_trailing_zeros }}</span>
+                </div>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="wg-cart-item__variant">{{ item.variant.title }}</p>
+                {%- endunless -%}
+                <div class="wg-cart-item__controls">
+                  <label class="visually-hidden" for="CartQty-{{ forloop.index }}">Quantity</label>
+                  <input
+                    id="CartQty-{{ forloop.index }}"
+                    type="number"
+                    name="updates[]"
+                    value="{{ item.quantity }}"
+                    min="0"
+                    class="wg-input wg-input--qty"
+                  >
+                  <a href="{{ item.url_to_remove }}" class="wg-link-muted">{{ 'cart.remove' | t }}</a>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        </div>
+
+        <aside class="wg-cart-page__summary">
+          <div class="wg-drawer__subtotal">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money_without_trailing_zeros }}</span>
+          </div>
+          <p class="wg-drawer__note">{{ 'cart.taxes_note' | t }}</p>
+          <div class="wg-cart-page__btns">
+            <button type="submit" name="update" class="wg-btn wg-btn--outline wg-btn--full">Update Bag</button>
+            <button type="submit" name="checkout" class="wg-btn wg-btn--primary wg-btn--full">{{ 'cart.checkout' | t }}</button>
+          </div>
+        </aside>
+      </form>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shopping Bag Page",
+  "settings": []
+}
+{% endschema %}

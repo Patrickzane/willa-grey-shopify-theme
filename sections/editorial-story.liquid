@@ -1,0 +1,94 @@
+<section class="wg-section wg-section--padded">
+  <div class="wg-container wg-story">
+    <div class="wg-story__media">
+      {%- if section.settings.image != blank -%}
+        <img
+          src="{{ section.settings.image | image_url: width: 1400 }}"
+          alt="{{ section.settings.heading | escape }}"
+          width="1400"
+          height="1050"
+          loading="lazy"
+        >
+      {%- else -%}
+        <img
+          src="{{ 'wg-story-atelier.jpg' | asset_url }}"
+          alt="Willa Grey Boutique Atelier Fabrics"
+          width="1400"
+          height="1050"
+          loading="lazy"
+        >
+      {%- endif -%}
+    </div>
+
+    <div class="wg-story__content">
+      <p class="wg-eyebrow">{{ section.settings.eyebrow | default: 'The Atelier' }}</p>
+      <h2 class="wg-story__title">
+        {{ section.settings.heading | default: 'Crafted in Sunlit Neutrals & Signature Burgundy' }}
+      </h2>
+      <p class="wg-story__body">
+        {{ section.settings.body | default: 'Born from an appreciation for romantic drapery and unhurried tailoring, Willa Grey Boutique curates investment silhouettes meant to move effortlessly from sunlit afternoons to candlelit evenings.' }}
+      </p>
+      <blockquote class="wg-story__quote">
+        "{{ section.settings.quote | default: 'Dressing well should feel like poetry—fluid, tactile, and unmistakably your own.' }}"
+      </blockquote>
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ section.settings.cta_link | default: '/pages/about' }}" class="wg-btn wg-btn--outline">
+          {{ section.settings.cta_label | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial Story",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Editorial Photograph"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The Atelier"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Crafted in Sunlit Neutrals & Signature Burgundy"
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Editorial Copy",
+      "default": "Born from an appreciation for romantic drapery and unhurried tailoring, Willa Grey Boutique curates investment silhouettes meant to move effortlessly from sunlit afternoons to candlelit evenings."
+    },
+    {
+      "type": "text",
+      "id": "quote",
+      "label": "Pull Quote",
+      "default": "Dressing well should feel like poetry—fluid, tactile, and unmistakably your own."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button Label",
+      "default": "Read Our Story"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial Story"
+    }
+  ]
+}
+{% endschema %}

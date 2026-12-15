@@ -1,0 +1,47 @@
+<section class="wg-section wg-section--padded">
+  <div class="wg-container wg-page-narrow">
+    <p class="wg-eyebrow">Client Concierge</p>
+    <h1 class="wg-collection-title">{{ page.title | default: 'Contact Us' }}</h1>
+    <p class="wg-page-lead">
+      For styling guidance, sizing inquiries, or private appointment requests ahead of our July 2027 opening, write to our team below.
+    </p>
+
+    {%- form 'contact', id: 'ContactForm', class: 'wg-contact-form' -%}
+      {%- if form.posted_successfully? -%}
+        <div class="wg-form-success">{{ 'contact.success' | t }}</div>
+      {%- elsif form.errors -%}
+        <div class="wg-form-error">{{ form.errors | default_errors }}</div>
+      {%- endif -%}
+
+      <div class="wg-form-row wg-form-row--2">
+        <div class="wg-field">
+          <label for="ContactFormName">{{ 'contact.name' | t }}</label>
+          <input id="ContactFormName" type="text" name="contact[name]" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" required class="wg-input">
+        </div>
+        <div class="wg-field">
+          <label for="ContactFormEmail">{{ 'contact.email' | t }}</label>
+          <input id="ContactFormEmail" type="email" name="contact[email]" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" required class="wg-input">
+        </div>
+      </div>
+
+      <div class="wg-field">
+        <label for="ContactFormSubject">{{ 'contact.subject' | t }}</label>
+        <input id="ContactFormSubject" type="text" name="contact[subject]" placeholder="Sizing, Order Support, or Press" class="wg-input">
+      </div>
+
+      <div class="wg-field">
+        <label for="ContactFormMessage">{{ 'contact.message' | t }}</label>
+        <textarea id="ContactFormMessage" name="contact[body]" rows="5" required class="wg-input wg-textarea">{{ form.body }}</textarea>
+      </div>
+
+      <button type="submit" class="wg-btn wg-btn--primary">{{ 'contact.submit' | t }}</button>
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Contact Form",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,57 @@
+<section class="wg-section wg-section--padded">
+  <div class="wg-container">
+    <div class="wg-section-head">
+      <div>
+        <p class="wg-eyebrow">Willa Grey Boutique</p>
+        <h1 class="wg-collection-title">{{ 'collections.title' | t }}</h1>
+      </div>
+    </div>
+
+    <div class="wg-category-grid">
+      {%- for collection in collections -%}
+        {%- unless collection.handle == 'frontpage' -%}
+          <a href="{{ collection.url }}" class="wg-cat-card">
+            <div class="wg-cat-card__media">
+              {%- if collection.image != blank -%}
+                <img
+                  src="{{ collection.image | image_url: width: 960 }}"
+                  alt="{{ collection.title | escape }}"
+                  width="960"
+                  height="1280"
+                  loading="lazy"
+                >
+              {%- elsif collection.products.first.featured_image != blank -%}
+                <img
+                  src="{{ collection.products.first.featured_image | image_url: width: 960 }}"
+                  alt="{{ collection.title | escape }}"
+                  width="960"
+                  height="1280"
+                  loading="lazy"
+                >
+              {%- else -%}
+                <img
+                  src="{{ 'wg-cat-dresses.jpg' | asset_url }}"
+                  alt="{{ collection.title | escape }}"
+                  width="960"
+                  height="1280"
+                  loading="lazy"
+                >
+              {%- endif -%}
+            </div>
+            <div class="wg-cat-card__footer">
+              <span class="wg-cat-card__title">{{ collection.title | escape }}</span>
+              <span class="wg-cat-card__cta">{{ collection.products_count }} pieces</span>
+            </div>
+          </a>
+        {%- endunless -%}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Collections Directory",
+  "settings": []
+}
+{% endschema %}

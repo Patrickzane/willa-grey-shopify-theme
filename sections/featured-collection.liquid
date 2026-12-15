@@ -1,0 +1,147 @@
+{%- liquid
+  assign target_collection = section.settings.collection
+  if target_collection == blank or target_collection.products_count == 0
+    assign target_collection = collections['all']
+  endif
+  assign max_items = section.settings.products_to_show | default: 4
+-%}
+
+<section class="wg-section wg-section--padded wg-section--surface">
+  <div class="wg-container">
+    <div class="wg-section-head">
+      <div>
+        <p class="wg-eyebrow">{{ section.settings.eyebrow | default: 'The New Edit' }}</p>
+        <h2 class="wg-heading">{{ section.settings.heading | default: 'Signature Arrivals' }}</h2>
+      </div>
+      <a href="{{ target_collection.url | default: '/collections/all' }}" class="wg-text-link">
+        {{ section.settings.view_all_label | default: 'Shop All Arrivals' }} {% render 'icon', name: 'arrow' %}
+      </a>
+    </div>
+
+    {%- if target_collection != blank and target_collection.products_count > 0 -%}
+      <div class="wg-product-grid wg-product-grid--4">
+        {%- for product in target_collection.products limit: max_items -%}
+          {%- assign is_eager = false -%}
+          {%- if forloop.index <= 2 -%}{%- assign is_eager = true -%}{%- endif -%}
+          {% render 'product-card', product: product, eager: is_eager %}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      {%- comment -%} Editorial preview fallback before store products CSV is imported {%- endcomment -%}
+      <div class="wg-product-grid wg-product-grid--4">
+        <article class="wg-card">
+          <a href="{{ routes.collections_url }}/dresses" class="wg-card__media">
+            <img src="{{ 'wg-prod-camille-ivory.jpg' | asset_url }}" alt="Camille Bias-Cut Silk Midi Dress" width="960" height="1280" loading="lazy" class="wg-card__img wg-card__img--primary">
+            <img src="{{ 'wg-prod-camille-burgundy.jpg' | asset_url }}" alt="Camille Dress in Burgundy" width="960" height="1280" loading="lazy" class="wg-card__img wg-card__img--secondary">
+            <span class="wg-badge">New Arrival</span>
+          </a>
+          <div class="wg-card__body">
+            <div class="wg-card__top">
+              <h3 class="wg-card__title"><a href="{{ routes.collections_url }}/dresses">Camille Bias-Cut Silk Midi Dress</a></h3>
+              <div class="wg-card__price"><span>$295</span></div>
+            </div>
+            <div class="wg-card__swatches">
+              <span class="wg-swatch-dot" style="background-color:#F4EFE4;" title="Ivory"></span>
+              <span class="wg-swatch-dot" style="background-color:#5E1F2A;" title="Burgundy"></span>
+              <span class="wg-swatch-dot" style="background-color:#B4A292;" title="Taupe"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="wg-card">
+          <a href="{{ routes.collections_url }}/dresses" class="wg-card__media">
+            <img src="{{ 'wg-prod-margaux-burgundy.jpg' | asset_url }}" alt="Margaux Sculpted Satin Wrap Dress" width="960" height="1280" loading="lazy" class="wg-card__img wg-card__img--primary">
+            <span class="wg-badge">New Arrival</span>
+          </a>
+          <div class="wg-card__body">
+            <div class="wg-card__top">
+              <h3 class="wg-card__title"><a href="{{ routes.collections_url }}/dresses">Margaux Sculpted Satin Wrap Dress</a></h3>
+              <div class="wg-card__price"><span>$345</span></div>
+            </div>
+            <div class="wg-card__swatches">
+              <span class="wg-swatch-dot" style="background-color:#5E1F2A;" title="Burgundy"></span>
+              <span class="wg-swatch-dot" style="background-color:#F4EFE4;" title="Ivory"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="wg-card">
+          <a href="{{ routes.collections_url }}/sets" class="wg-card__media">
+            <img src="{{ 'wg-cat-sets.jpg' | asset_url }}" alt="Elodie Tailored Linen Two-Piece Set" width="960" height="1280" loading="lazy" class="wg-card__img wg-card__img--primary">
+          </a>
+          <div class="wg-card__body">
+            <div class="wg-card__top">
+              <h3 class="wg-card__title"><a href="{{ routes.collections_url }}/sets">Elodie Tailored Linen Two-Piece Set</a></h3>
+              <div class="wg-card__price"><span>$280</span></div>
+            </div>
+            <div class="wg-card__swatches">
+              <span class="wg-swatch-dot" style="background-color:#F4EFE4;" title="Ivory"></span>
+              <span class="wg-swatch-dot" style="background-color:#B4A292;" title="Taupe"></span>
+            </div>
+          </div>
+        </article>
+
+        <article class="wg-card">
+          <a href="{{ routes.collections_url }}/outerwear" class="wg-card__media">
+            <img src="{{ 'wg-cat-outerwear.jpg' | asset_url }}" alt="Verona Belted Wool Trench Coat" width="960" height="1280" loading="lazy" class="wg-card__img wg-card__img--primary">
+          </a>
+          <div class="wg-card__body">
+            <div class="wg-card__top">
+              <h3 class="wg-card__title"><a href="{{ routes.collections_url }}/outerwear">Verona Belted Wool Trench Coat</a></h3>
+              <div class="wg-card__price"><span>$460</span></div>
+            </div>
+            <div class="wg-card__swatches">
+              <span class="wg-swatch-dot" style="background-color:#B4A292;" title="Taupe"></span>
+              <span class="wg-swatch-dot" style="background-color:#5E1F2A;" title="Burgundy"></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured Collection",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "The New Edit"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Signature Arrivals"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 4,
+      "max": 8,
+      "step": 4,
+      "label": "Products to Show",
+      "default": 4
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "View All Label",
+      "default": "Shop All Arrivals"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Collection"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,87 @@
+<footer class="wg-footer">
+  <div class="wg-container wg-footer__grid">
+    <div class="wg-footer__brand">
+      <a href="{{ routes.root_url }}" class="wg-logo wg-logo--footer">WILLA GREY</a>
+      <p class="wg-footer__statement">
+        {{ section.settings.brand_statement | default: "An elevated women's fashion boutique dedicated to fluid silhouettes, luminous natural fabrics, and modern editorial grace." }}
+      </p>
+      <p class="wg-footer__launch">{{ settings.brand_tagline | default: 'Launching July 2027' }}</p>
+    </div>
+
+    <div class="wg-footer__col">
+      <h3 class="wg-footer__heading">The Collection</h3>
+      <ul class="wg-footer__list">
+        <li><a href="{{ routes.collections_url }}/dresses">Dresses</a></li>
+        <li><a href="{{ routes.collections_url }}/tops">Tops &amp; Blouses</a></li>
+        <li><a href="{{ routes.collections_url }}/denim">Denim</a></li>
+        <li><a href="{{ routes.collections_url }}/sets">Tailored Sets</a></li>
+        <li><a href="{{ routes.collections_url }}/outerwear">Outerwear</a></li>
+        <li><a href="{{ routes.collections_url }}/shoes">Shoes</a></li>
+      </ul>
+    </div>
+
+    <div class="wg-footer__col">
+      <h3 class="wg-footer__heading">Client Care</h3>
+      <ul class="wg-footer__list">
+        <li><a href="/pages/about">About the Atelier</a></li>
+        <li><a href="/pages/contact">Contact Concierge</a></li>
+        <li><a href="/pages/shipping">Shipping &amp; Delivery</a></li>
+        <li><a href="/pages/returns">Returns &amp; Exchanges</a></li>
+        <li><a href="{{ routes.search_url }}">Search</a></li>
+      </ul>
+    </div>
+
+    <div class="wg-footer__col wg-footer__newsletter">
+      <h3 class="wg-footer__heading">Private Preview List</h3>
+      <p class="wg-footer__copy">Receive first access to the July 2027 debut collection and editorial notes.</p>
+      {%- form 'customer', id: 'FooterNewsletterForm', class: 'wg-newsletter-form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter,waitlist">
+        {%- if form.posted_successfully? -%}
+          <p class="wg-form-success">{{ 'newsletter.success' | t }}</p>
+        {%- else -%}
+          <div class="wg-newsletter-input-wrap">
+            <label for="FooterEmail" class="visually-hidden">{{ 'newsletter.email_placeholder' | t }}</label>
+            <input
+              id="FooterEmail"
+              type="email"
+              name="contact[email]"
+              value="{{ form.email }}"
+              placeholder="{{ 'newsletter.email_placeholder' | t }}"
+              required
+              class="wg-input wg-input--dark"
+            >
+            <button type="submit" class="wg-btn wg-btn--light">
+              {{ 'newsletter.submit' | t }}
+            </button>
+          </div>
+          {%- if form.errors -%}
+            <p class="wg-form-error">{{ form.errors | default_errors }}</p>
+          {%- endif -%}
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+
+  <div class="wg-container wg-footer__bottom">
+    <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | default: 'Willa Grey Boutique' }}. All rights reserved.</p>
+    <div class="wg-footer__socials">
+      {%- if settings.social_instagram != blank -%}<a href="{{ settings.social_instagram }}" target="_blank" rel="noopener">Instagram</a>{%- endif -%}
+      {%- if settings.social_pinterest != blank -%}<a href="{{ settings.social_pinterest }}" target="_blank" rel="noopener">Pinterest</a>{%- endif -%}
+      {%- if settings.social_tiktok != blank -%}<a href="{{ settings.social_tiktok }}" target="_blank" rel="noopener">TikTok</a>{%- endif -%}
+    </div>
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Footer",
+  "settings": [
+    {
+      "type": "textarea",
+      "id": "brand_statement",
+      "label": "Brand Statement",
+      "default": "An elevated women's fashion boutique dedicated to fluid silhouettes, luminous natural fabrics, and modern editorial grace. Launching July 2027."
+    }
+  ]
+}
+{% endschema %}

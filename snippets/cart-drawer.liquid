@@ -1,0 +1,111 @@
+<div class="wg-drawer-backdrop" data-cart-backdrop aria-hidden="true"></div>
+
+<aside
+  id="WillaCartDrawer"
+  class="wg-drawer wg-drawer--right"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="CartDrawerHeading"
+  aria-hidden="true"
+  data-cart-drawer
+>
+  <div class="wg-drawer__header">
+    <div>
+      <p class="wg-eyebrow">Willa Grey Boutique</p>
+      <h2 id="CartDrawerHeading" class="wg-drawer__title">
+        {{ 'cart.title' | t }} (<span data-cart-count>{{ cart.item_count }}</span>)
+      </h2>
+    </div>
+    <button type="button" class="wg-icon-btn" data-cart-close aria-label="{{ 'general.accessibility.close' | t }}">
+      {% render 'icon', name: 'close' %}
+    </button>
+  </div>
+
+  <div class="wg-shipping-bar" data-shipping-bar>
+    <p class="wg-shipping-bar__text" data-shipping-text>
+      {%- assign threshold_cents = settings.free_shipping_threshold | default: 250 | times: 100 -%}
+      {%- if cart.total_price >= threshold_cents -%}
+        {{ 'cart.free_shipping_unlocked' | t }}
+      {%- else -%}
+        {%- assign remaining = threshold_cents | minus: cart.total_price | money_without_trailing_zeros -%}
+        {{ 'cart.free_shipping_progress' | t: amount: remaining }}
+      {%- endif -%}
+    </p>
+    <div class="wg-shipping-bar__track">
+      {%- assign progress_pct = cart.total_price | times: 100 | divided_by: threshold_cents -%}
+      {%- if progress_pct > 100 -%}{%- assign progress_pct = 100 -%}{%- endif -%}
+      <div class="wg-shipping-bar__fill" data-shipping-fill style="width: {{ progress_pct }}%;"></div>
+    </div>
+  </div>
+
+  <div class="wg-drawer__body" data-cart-items>
+    {%- if cart.item_count == 0 -%}
+      <div class="wg-drawer__empty">
+        <p>{{ 'cart.empty' | t }}</p>
+        <a href="{{ routes.collections_url }}/dresses" class="wg-btn wg-btn--primary" data-cart-close>
+          {{ 'cart.continue_shopping' | t }}
+        </a>
+      </div>
+    {%- else -%}
+      {%- for item in cart.items -%}
+        <div class="wg-cart-item" data-line="{{ forloop.index }}">
+          <a href="{{ item.url }}" class="wg-cart-item__img-wrap">
+            {%- if item.image -%}
+              <img
+                src="{{ item.image | image_url: width: 240 }}"
+                alt="{{ item.title | escape }}"
+                width="90"
+                height="120"
+                loading="lazy"
+              >
+            {%- endif -%}
+          </a>
+          <div class="wg-cart-item__info">
+            <div class="wg-cart-item__top">
+              <a href="{{ item.url }}" class="wg-cart-item__title">{{ item.product.title }}</a>
+              <span class="wg-cart-item__price">{{ item.final_line_price | money_without_trailing_zeros }}</span>
+            </div>
+            {%- unless item.product.has_only_default_variant -%}
+              <p class="wg-cart-item__variant">{{ item.variant.title }}</p>
+            {%- endunless -%}
+            <div class="wg-cart-item__controls">
+              <div class="wg-qty">
+                <button
+                  type="button"
+                  class="wg-qty__btn"
+                  data-cart-qty="{{ forloop.index }}"
+                  data-qty="{{ item.quantity | minus: 1 }}"
+                  aria-label="Decrease quantity"
+                >−</button>
+                <span class="wg-qty__val">{{ item.quantity }}</span>
+                <button
+                  type="button"
+                  class="wg-qty__btn"
+                  data-cart-qty="{{ forloop.index }}"
+                  data-qty="{{ item.quantity | plus: 1 }}"
+                  aria-label="Increase quantity"
+                >+</button>
+              </div>
+              <button
+                type="button"
+                class="wg-link-muted"
+                data-cart-qty="{{ forloop.index }}"
+                data-qty="0"
+              >{{ 'cart.remove' | t }}</button>
+            </div>
+          </div>
+        </div>
+      {%- endfor -%}
+    {%- endif -%}
+  </div>
+
+  <div class="wg-drawer__footer" data-cart-footer{% if cart.item_count == 0 %} hidden{% endif %}>
+    <div class="wg-drawer__subtotal">
+      <span>{{ 'cart.subtotal' | t }}</span>
+      <span data-cart-subtotal>{{ cart.total_price | money_without_trailing_zeros }}</span>
+    </div>
+    <p class="wg-drawer__note">{{ 'cart.taxes_note' | t }}</p>
+    <a href="/checkout" class="wg-btn wg-btn--primary wg-btn--full">{{ 'cart.checkout' | t }}</a>
+    <a href="{{ routes.cart_url }}" class="wg-link-muted wg-drawer__view-bag">{{ 'cart.view_bag' | t }}</a>
+  </div>
+</aside>

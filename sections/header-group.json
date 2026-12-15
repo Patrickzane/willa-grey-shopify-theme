@@ -1,0 +1,24 @@
+{
+  "type": "header",
+  "name": "Header",
+  "sections": {
+    "announcement_bar": {
+      "type": "announcement-bar",
+      "settings": {
+        "text": "Complimentary Shipping on Orders Over $250  ·  Willa Grey Arriving July 2027",
+        "link": "/collections/dresses"
+      }
+    },
+    "header": {
+      "type": "header",
+      "settings": {
+        "logo_text": "WILLA GREY",
+        "menu": "main-menu"
+      }
+    }
+  },
+  "order": [
+    "announcement_bar",
+    "header"
+  ]
+}

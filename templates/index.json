@@ -1,0 +1,95 @@
+{
+  "sections": {
+    "hero_editorial": {
+      "type": "hero-editorial",
+      "settings": {
+        "eyebrow": "Debut Capsule  ·  Launching July 2027",
+        "heading": "Effortless Femininity, Tailored for Modern Romance",
+        "subtitle": "Fluid bias-cut silks, artisanal linen tailoring, and luminous warm neutrals curated for timeless occasion dressing.",
+        "primary_label": "Explore Dresses",
+        "primary_link": "/collections/dresses",
+        "secondary_label": "Shop New Arrivals",
+        "secondary_link": "/collections/all"
+      }
+    },
+    "category_grid": {
+      "type": "category-grid",
+      "blocks": {
+        "cat_dresses": {
+          "type": "category",
+          "settings": {
+            "title": "Dresses",
+            "link": "/collections/dresses"
+          }
+        },
+        "cat_tops": {
+          "type": "category",
+          "settings": {
+            "title": "Tops",
+            "link": "/collections/tops"
+          }
+        },
+        "cat_sets": {
+          "type": "category",
+          "settings": {
+            "title": "Sets",
+            "link": "/collections/sets"
+          }
+        },
+        "cat_outerwear": {
+          "type": "category",
+          "settings": {
+            "title": "Outerwear",
+            "link": "/collections/outerwear"
+          }
+        }
+      },
+      "block_order": [
+        "cat_dresses",
+        "cat_tops",
+        "cat_sets",
+        "cat_outerwear"
+      ],
+      "settings": {
+        "eyebrow": "Curated Wardrobe",
+        "heading": "Shop by Category"
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "The New Edit",
+        "heading": "Signature Arrivals",
+        "products_to_show": 4,
+        "view_all_label": "Shop All Arrivals"
+      }
+    },
+    "editorial_story": {
+      "type": "editorial-story",
+      "settings": {
+        "eyebrow": "The Atelier",
+        "heading": "Crafted in Sunlit Neutrals & Signature Burgundy",
+        "body": "Born from an appreciation for romantic drapery and unhurried tailoring, Willa Grey Boutique curates investment silhouettes meant to move effortlessly from sunlit afternoons to candlelit evenings.",
+        "quote": "Dressing well should feel like poetry—fluid, tactile, and unmistakably your own.",
+        "cta_label": "Read Our Story",
+        "cta_link": "/pages/about"
+      }
+    },
+    "newsletter_waitlist": {
+      "type": "newsletter-waitlist",
+      "settings": {
+        "eyebrow": "Private Preview  ·  July 2027",
+        "heading": "Reserve Your Place on the First Edit",
+        "copy": "Be the first to receive lookbook previews, early-access shopping invitations, and seasonal wardrobe dispatches ahead of our July 2027 debut.",
+        "button_label": "Join Waitlist"
+      }
+    }
+  },
+  "order": [
+    "hero_editorial",
+    "category_grid",
+    "featured_collection",
+    "editorial_story",
+    "newsletter_waitlist"
+  ]
+}

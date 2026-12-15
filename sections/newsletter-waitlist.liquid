@@ -1,0 +1,76 @@
+<section class="wg-waitlist">
+  <div class="wg-container wg-waitlist__inner">
+    <p class="wg-eyebrow wg-waitlist__eyebrow">
+      {{ section.settings.eyebrow | default: 'Private Preview  ·  July 2027' }}
+    </p>
+    <h2 class="wg-waitlist__title">
+      {{ section.settings.heading | default: 'Reserve Your Place on the First Edit' }}
+    </h2>
+    <p class="wg-waitlist__copy">
+      {{ section.settings.copy | default: 'Be the first to receive lookbook previews, early-access shopping invitations, and seasonal wardrobe dispatches ahead of our July 2027 debut.' }}
+    </p>
+
+    {%- form 'customer', id: 'HomepageWaitlistForm', class: 'wg-waitlist__form' -%}
+      <input type="hidden" name="contact[tags]" value="waitlist,newsletter">
+      {%- if form.posted_successfully? -%}
+        <p class="wg-form-success wg-form-success--light">{{ 'newsletter.success' | t }}</p>
+      {%- else -%}
+        <div class="wg-waitlist__fields">
+          <label for="WaitlistEmail" class="visually-hidden">{{ 'newsletter.email_placeholder' | t }}</label>
+          <input
+            id="WaitlistEmail"
+            type="email"
+            name="contact[email]"
+            value="{{ form.email }}"
+            placeholder="{{ 'newsletter.email_placeholder' | t }}"
+            required
+            class="wg-input wg-input--waitlist"
+          >
+          <button type="submit" class="wg-btn wg-btn--light">
+            {{ section.settings.button_label | default: 'Join Waitlist' }}
+          </button>
+        </div>
+        {%- if form.errors -%}
+          <p class="wg-form-error wg-form-error--light">{{ form.errors | default_errors }}</p>
+        {%- endif -%}
+      {%- endif -%}
+    {%- endform -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Waitlist Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Private Preview  ·  July 2027"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Reserve Your Place on the First Edit"
+    },
+    {
+      "type": "textarea",
+      "id": "copy",
+      "label": "Description",
+      "default": "Be the first to receive lookbook previews, early-access shopping invitations, and seasonal wardrobe dispatches ahead of our July 2027 debut."
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button Label",
+      "default": "Join Waitlist"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Waitlist Newsletter"
+    }
+  ]
+}
+{% endschema %}

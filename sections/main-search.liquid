@@ -1,0 +1,51 @@
+<section class="wg-section wg-section--padded">
+  <div class="wg-container">
+    <div class="wg-search-head">
+      <p class="wg-eyebrow">Willa Grey Archive</p>
+      <h1 class="wg-collection-title">{{ 'general.search.title' | t }}</h1>
+
+      <form action="{{ routes.search_url }}" method="get" role="search" class="wg-search-form">
+        <input type="hidden" name="type" value="product">
+        <label for="SearchInput" class="visually-hidden">{{ 'general.search.placeholder' | t }}</label>
+        <input
+          id="SearchInput"
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ 'general.search.placeholder' | t }}"
+          class="wg-input"
+        >
+        <button type="submit" class="wg-btn wg-btn--primary">{{ 'general.search.submit' | t }}</button>
+      </form>
+    </div>
+
+    {%- if search.performed -%}
+      <p class="wg-search-status">
+        {%- if search.results_count == 0 -%}
+          {{ 'general.search.no_results' | t: terms: search.terms }}
+        {%- else -%}
+          {{ 'general.search.results_count' | t: count: search.results_count, terms: search.terms }}
+        {%- endif -%}
+      </p>
+
+      {%- paginate search.results by 12 -%}
+        {%- if search.results.size > 0 -%}
+          <div class="wg-product-grid wg-product-grid--4">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                {% render 'product-card', product: item %}
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Search Results",
+  "settings": []
+}
+{% endschema %}

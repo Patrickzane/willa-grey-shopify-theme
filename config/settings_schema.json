@@ -1,0 +1,94 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Willa Grey Editorial",
+    "theme_author": "Willa Grey Studio",
+    "theme_version": "1.0.0",
+    "theme_documentation_url": "https://github.com/Patrickzane/willa-grey-shopify-theme",
+    "theme_support_url": "https://github.com/Patrickzane/willa-grey-shopify-theme/issues"
+  },
+  {
+    "name": "Brand Colors",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_bg",
+        "label": "Primary Canvas (Ivory)",
+        "default": "#FAF7F2"
+      },
+      {
+        "type": "color",
+        "id": "color_surface",
+        "label": "Secondary Surface (Warm Linen)",
+        "default": "#F1EBE1"
+      },
+      {
+        "type": "color",
+        "id": "color_card",
+        "label": "Card Surface (Travertine Stone)",
+        "default": "#EAE2D6"
+      },
+      {
+        "type": "color",
+        "id": "color_taupe",
+        "label": "Warm Taupe Accent",
+        "default": "#B4A292"
+      },
+      {
+        "type": "color",
+        "id": "color_burgundy",
+        "label": "Signature Burgundy Accent",
+        "default": "#5E1F2A"
+      },
+      {
+        "type": "color",
+        "id": "color_ink",
+        "label": "Primary Text (Espresso)",
+        "default": "#241E1B"
+      },
+      {
+        "type": "color",
+        "id": "color_muted",
+        "label": "Muted Secondary Text",
+        "default": "#6E635B"
+      }
+    ]
+  },
+  {
+    "name": "Boutique & Shipping",
+    "settings": [
+      {
+        "type": "text",
+        "id": "brand_tagline",
+        "label": "Brand Subtitle",
+        "default": "Launching July 2027"
+      },
+      {
+        "type": "number",
+        "id": "free_shipping_threshold",
+        "label": "Complimentary Shipping Threshold (USD)",
+        "default": 250
+      }
+    ]
+  },
+  {
+    "name": "Social Media",
+    "settings": [
+      {
+        "type": "url",
+        "id": "social_instagram",
+        "label": "Instagram URL"
+      },
+      {
+        "type": "url",
+        "id": "social_pinterest",
+        "label": "Pinterest URL"
+      },
+      {
+        "type": "url",
+        "id": "social_tiktok",
+        "label": "TikTok URL"
+      }
+    ]
+  }
+]

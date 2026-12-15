@@ -1,0 +1,117 @@
+{%- comment -%}
+  Luxury 3:4 Editorial Product Card
+  Accepts: product (Shopify Product object), eager (boolean optional)
+{%- endcomment -%}
+
+{%- liquid
+  assign primary_image = product.featured_media.preview_image | default: product.featured_image
+  assign secondary_image = product.images[1]
+  assign loading_mode = 'lazy'
+  if eager
+    assign loading_mode = 'eager'
+  endif
+
+  assign color_option = nil
+  for option in product.options_with_values
+    assign opt_name = option.name | downcase
+    if opt_name == 'color' or opt_name == 'colour' or opt_name == 'shade'
+      assign color_option = option
+      break
+    endif
+  endfor
+-%}
+
+<article class="wg-card" data-product-handle="{{ product.handle }}">
+  <a href="{{ product.url }}" class="wg-card__media" aria-label="{{ product.title | escape }}">
+    {%- if primary_image != blank -%}
+      <img
+        src="{{ primary_image | image_url: width: 960 }}"
+        alt="{{ primary_image.alt | default: product.title | escape }}"
+        width="960"
+        height="1280"
+        loading="{{ loading_mode }}"
+        class="wg-card__img wg-card__img--primary"
+      >
+      {%- if secondary_image != blank -%}
+        <img
+          src="{{ secondary_image | image_url: width: 960 }}"
+          alt="{{ secondary_image.alt | default: product.title | escape }}"
+          width="960"
+          height="1280"
+          loading="lazy"
+          class="wg-card__img wg-card__img--secondary"
+        >
+      {%- endif -%}
+    {%- else -%}
+      <img
+        src="{{ 'wg-prod-camille-ivory.jpg' | asset_url }}"
+        alt="{{ product.title | escape }}"
+        width="960"
+        height="1280"
+        loading="{{ loading_mode }}"
+        class="wg-card__img wg-card__img--primary"
+      >
+    {%- endif -%}
+
+    {%- unless product.available -%}
+      <span class="wg-badge wg-badge--soldout">{{ 'products.sold_out' | t }}</span>
+    {%- else -%}
+      {%- if product.tags contains 'new-arrivals' or product.tags contains 'New Arrival' -%}
+        <span class="wg-badge">{{ 'products.new_arrival' | t }}</span>
+      {%- endif -%}
+    {%- endunless -%}
+  </a>
+
+  <div class="wg-card__body">
+    <div class="wg-card__top">
+      <h3 class="wg-card__title">
+        <a href="{{ product.url }}">{{ product.title }}</a>
+      </h3>
+      <div class="wg-card__price">
+        {%- if product.compare_at_price > product.price -%}
+          <span class="wg-price-compare">{{ product.compare_at_price | money_without_trailing_zeros }}</span>
+        {%- endif -%}
+        <span>{{ product.price | money_without_trailing_zeros }}</span>
+      </div>
+    </div>
+
+    {%- if color_option != blank and color_option.values.size > 0 -%}
+      <div class="wg-card__swatches" aria-label="Available shades">
+        {%- for value in color_option.values limit: 4 -%}
+          {%- liquid
+            assign val_lower = value | downcase | strip
+            case val_lower
+              when 'ivory', 'alabaster', 'ecru', 'white'
+                assign swatch_hex = '#F4EFE4'
+              when 'cream', 'linen'
+                assign swatch_hex = '#EDE4D3'
+              when 'taupe', 'warm taupe', 'stone'
+                assign swatch_hex = '#B4A292'
+              when 'champagne', 'sand', 'oat'
+                assign swatch_hex = '#D6C4B0'
+              when 'burgundy', 'wine', 'mulberry', 'oxblood'
+                assign swatch_hex = '#5E1F2A'
+              when 'espresso', 'chocolate', 'cocoa'
+                assign swatch_hex = '#3D2B24'
+              when 'noir', 'black'
+                assign swatch_hex = '#1E1B1A'
+              else
+                assign swatch_hex = '#C7B8A9'
+            endcase
+          -%}
+          <span
+            class="wg-swatch-dot"
+            style="background-color: {{ swatch_hex }};"
+            title="{{ value | escape }}"
+          ></span>
+        {%- endfor -%}
+        {%- if color_option.values.size > 4 -%}
+          {%- assign extra_count = color_option.values.size | minus: 4 -%}
+          <span class="wg-swatch-more">{{ 'products.more_colors' | t: count: extra_count }}</span>
+        {%- endif -%}
+      </div>
+    {%- elsif product.type != blank -%}
+      <p class="wg-card__meta">{{ product.type }}</p>
+    {%- endif -%}
+  </div>
+</article>
