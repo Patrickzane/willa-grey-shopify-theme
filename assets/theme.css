@@ -1432,7 +1432,7 @@ textarea {
 }
 .wg-footer__grid {
   display: grid;
-  grid-template-columns: 1.4fr 0.75fr 0.85fr 1.25fr;
+  grid-template-columns: 1.3fr 0.7fr 0.8fr 1.45fr;
   gap: clamp(2rem, 4vw, 3.5rem);
 }
 .wg-footer__statement {
@@ -1476,6 +1476,14 @@ textarea {
 .wg-newsletter-input-wrap {
   display: flex;
   gap: 0.5rem;
+}
+.wg-newsletter-input-wrap .wg-input {
+  min-width: 0;
+  flex: 1;
+}
+.wg-newsletter-input-wrap .wg-btn {
+  padding: 0.85rem 1.2rem;
+  flex-shrink: 0;
 }
 .wg-footer__bottom {
   margin-top: 3.5rem;

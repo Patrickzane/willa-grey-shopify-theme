@@ -15,7 +15,7 @@
       </button>
 
       <nav class="wg-nav wg-nav--desktop" aria-label="Primary categories">
-        {%- if nav_menu != blank and nav_menu.links.size > 0 -%}
+        {%- if section.settings.use_custom_menu and nav_menu != blank and nav_menu.links.size > 0 -%}
           {%- for link in nav_menu.links limit: 4 -%}
             <a href="{{ link.url }}" class="wg-nav__link{% if link.active %} is-active{% endif %}">
               {{ link.title | escape }}
@@ -36,7 +36,7 @@
 
     <div class="wg-header__right">
       <nav class="wg-nav wg-nav--desktop" aria-label="Secondary navigation">
-        {%- if nav_menu != blank and nav_menu.links.size > 4 -%}
+        {%- if section.settings.use_custom_menu and nav_menu != blank and nav_menu.links.size > 4 -%}
           {%- for link in nav_menu.links offset: 4 limit: 3 -%}
             <a href="{{ link.url }}" class="wg-nav__link{% if link.active %} is-active{% endif %}">
               {{ link.title | escape }}
@@ -87,7 +87,7 @@
     </button>
   </div>
   <div class="wg-mobile-nav__links">
-    {%- if nav_menu != blank and nav_menu.links.size > 0 -%}
+    {%- if section.settings.use_custom_menu and nav_menu != blank and nav_menu.links.size > 0 -%}
       {%- for link in nav_menu.links -%}
         <a href="{{ link.url }}" class="wg-mobile-nav__item">{{ link.title | escape }}</a>
       {%- endfor -%}
@@ -117,6 +117,12 @@
       "id": "logo_text",
       "label": "Brand Wordmark",
       "default": "WILLA GREY"
+    },
+    {
+      "type": "checkbox",
+      "id": "use_custom_menu",
+      "label": "Use Shopify Navigation Menu",
+      "default": false
     },
     {
       "type": "link_list",
