@@ -13,7 +13,7 @@
         <p class="wg-eyebrow">{{ section.settings.eyebrow | default: 'The New Edit' }}</p>
         <h2 class="wg-heading">{{ section.settings.heading | default: 'Signature Arrivals' }}</h2>
       </div>
-      <a href="{{ target_collection.url | default: '/collections/all' }}" class="wg-text-link">
+      <a href="{{ target_collection.url | default: routes.all_products_collection_url }}" class="wg-text-link">
         {{ section.settings.view_all_label | default: 'Shop All Arrivals' }} {% render 'icon', name: 'arrow' %}
       </a>
     </div>
@@ -127,7 +127,7 @@
       "id": "products_to_show",
       "min": 4,
       "max": 8,
-      "step": 4,
+      "step": 2,
       "label": "Products to Show",
       "default": 4
     },

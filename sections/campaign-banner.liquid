@@ -1,0 +1,118 @@
+{%- liquid
+  assign campaign_href = section.settings.cta_link
+  if campaign_href == blank and section.settings.collection_handle != blank
+    assign handle_slug = section.settings.collection_handle | handleize
+    if handle_slug != blank
+      assign campaign_href = routes.collections_url | append: '/' | append: handle_slug
+    endif
+  endif
+  if campaign_href == blank
+    assign campaign_href = routes.all_products_collection_url
+  endif
+-%}
+
+<section class="wg-campaign">
+  <div class="wg-campaign__media">
+    {%- if section.settings.image != blank -%}
+      <img
+        src="{{ section.settings.image | image_url: width: 1800 }}"
+        alt="{{ section.settings.heading | default: 'Willa Grey Evening Edit' | escape }}"
+        width="1800"
+        height="1012"
+        loading="lazy"
+        class="wg-campaign__img"
+      >
+    {%- else -%}
+      <img
+        src="{{ 'wg-campaign-evening.jpg' | asset_url }}"
+        alt="Willa Grey Boutique Evening Silk Capsule"
+        width="1800"
+        height="1012"
+        loading="lazy"
+        class="wg-campaign__img"
+      >
+    {%- endif -%}
+    <div class="wg-campaign__scrim"></div>
+  </div>
+
+  <div class="wg-container wg-campaign__content">
+    <div class="wg-campaign__box">
+      {%- if section.settings.eyebrow != blank -%}
+        <p class="wg-eyebrow wg-campaign__eyebrow">{{ section.settings.eyebrow | escape }}</p>
+      {%- endif -%}
+      <h2 class="wg-campaign__title">
+        {{ section.settings.heading | default: 'Dressed for' | escape }}
+        {%- if section.settings.heading_italic != blank -%}
+          <br><em>{{ section.settings.heading_italic | escape }}</em>
+        {%- endif -%}
+      </h2>
+      {%- if section.settings.subtitle != blank -%}
+        <p class="wg-campaign__subtitle">{{ section.settings.subtitle | escape }}</p>
+      {%- endif -%}
+      {%- if section.settings.cta_label != blank -%}
+        <a href="{{ campaign_href }}" class="wg-btn wg-btn--light-outline">
+          {{ section.settings.cta_label | escape }}
+        </a>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Campaign Interlude Banner",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Campaign Banner Image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "Autumn & Resort 2027"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading Line 1",
+      "default": "Dressed for"
+    },
+    {
+      "type": "text",
+      "id": "heading_italic",
+      "label": "Heading Line 2 (Italic)",
+      "default": "Candlelit Evenings"
+    },
+    {
+      "type": "textarea",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Luminous liquid satins, hand-draped bias hems, and signature deep burgundy silhouettes crafted to linger long after dusk."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button Label",
+      "default": "Shop Evening Edit"
+    },
+    {
+      "type": "text",
+      "id": "collection_handle",
+      "label": "Default Collection Handle",
+      "default": "dresses"
+    },
+    {
+      "type": "url",
+      "id": "cta_link",
+      "label": "Custom Link (optional)"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Campaign Interlude Banner"
+    }
+  ]
+}
+{% endschema %}

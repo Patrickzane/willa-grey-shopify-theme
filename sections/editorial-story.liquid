@@ -32,7 +32,17 @@
         "{{ section.settings.quote | default: 'Dressing well should feel like poetry—fluid, tactile, and unmistakably your own.' }}"
       </blockquote>
       {%- if section.settings.cta_label != blank -%}
-        <a href="{{ section.settings.cta_link | default: '/pages/about' }}" class="wg-btn wg-btn--outline">
+        {%- liquid
+          assign story_href = section.settings.cta_link
+          if story_href == blank
+            if pages['about'] != blank
+              assign story_href = pages['about'].url
+            else
+              assign story_href = routes.root_url | append: 'pages/about' | replace: '//', '/'
+            endif
+          endif
+        -%}
+        <a href="{{ story_href }}" class="wg-btn wg-btn--outline">
           {{ section.settings.cta_label | escape }}
         </a>
       {%- endif -%}

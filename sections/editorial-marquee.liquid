@@ -1,0 +1,44 @@
+<section class="wg-pillars" aria-label="Boutique highlights">
+  <div class="wg-container">
+    <div class="wg-pillars__list">
+      {%- for block in section.blocks -%}
+        <div class="wg-pillars__item" {{ block.shopify_attributes }}>
+          <span class="wg-pillars__dot" aria-hidden="true"></span>
+          <span>{{ block.settings.label | escape }}</span>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Boutique Pillars Bar",
+  "max_blocks": 4,
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Pillar Text",
+          "default": "Complimentary Shipping Over $250"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Boutique Pillars Bar",
+      "blocks": [
+        { "type": "pillar", "settings": { "label": "Complimentary Shipping Over $250" } },
+        { "type": "pillar", "settings": { "label": "Natural Silks & European Linens" } },
+        { "type": "pillar", "settings": { "label": "14-Day Effortless Exchanges" } },
+        { "type": "pillar", "settings": { "label": "Private Styling Concierge" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

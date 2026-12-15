@@ -8,10 +8,81 @@
         "heading_italic": "Tailored for Modern Romance",
         "subtitle": "Fluid bias-cut silks, artisanal linen tailoring, and luminous warm neutrals curated for timeless occasion dressing.",
         "primary_label": "Explore Dresses",
-        "primary_link": "/collections/dresses",
-        "secondary_label": "Shop New Arrivals",
-        "secondary_link": "/collections/all"
+        "secondary_label": "Shop New Arrivals"
       }
+    },
+    "boutique_pillars": {
+      "type": "editorial-marquee",
+      "blocks": {
+        "pillar_1": {
+          "type": "pillar",
+          "settings": {
+            "label": "Complimentary Shipping Over $250"
+          }
+        },
+        "pillar_2": {
+          "type": "pillar",
+          "settings": {
+            "label": "Natural Silks & European Linens"
+          }
+        },
+        "pillar_3": {
+          "type": "pillar",
+          "settings": {
+            "label": "14-Day Effortless Exchanges"
+          }
+        },
+        "pillar_4": {
+          "type": "pillar",
+          "settings": {
+            "label": "Private Styling Concierge"
+          }
+        }
+      },
+      "block_order": [
+        "pillar_1",
+        "pillar_2",
+        "pillar_3",
+        "pillar_4"
+      ],
+      "settings": {}
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "The New Edit",
+        "heading": "Signature Arrivals",
+        "products_to_show": 4,
+        "view_all_label": "Shop All Arrivals"
+      }
+    },
+    "editorial_diptych": {
+      "type": "editorial-diptych",
+      "blocks": {
+        "evening_edit": {
+          "type": "panel",
+          "settings": {
+            "eyebrow": "Evening Capsule",
+            "title": "The Burgundy Silk Edit",
+            "cta_label": "Explore Dresses",
+            "collection_handle": "dresses"
+          }
+        },
+        "day_tailoring": {
+          "type": "panel",
+          "settings": {
+            "eyebrow": "Daytime Tailoring",
+            "title": "Sunlit Linen & Tailoring",
+            "cta_label": "Shop Sets",
+            "collection_handle": "sets"
+          }
+        }
+      },
+      "block_order": [
+        "evening_edit",
+        "day_tailoring"
+      ],
+      "settings": {}
     },
     "category_grid": {
       "type": "category-grid",
@@ -19,43 +90,37 @@
         "cat_dresses": {
           "type": "category",
           "settings": {
-            "title": "Dresses",
-            "link": "/collections/dresses"
+            "title": "Dresses"
           }
         },
         "cat_tops": {
           "type": "category",
           "settings": {
-            "title": "Tops",
-            "link": "/collections/tops"
+            "title": "Tops"
           }
         },
         "cat_denim": {
           "type": "category",
           "settings": {
-            "title": "Denim",
-            "link": "/collections/denim"
+            "title": "Denim"
           }
         },
         "cat_sets": {
           "type": "category",
           "settings": {
-            "title": "Sets",
-            "link": "/collections/sets"
+            "title": "Sets"
           }
         },
         "cat_outerwear": {
           "type": "category",
           "settings": {
-            "title": "Outerwear",
-            "link": "/collections/outerwear"
+            "title": "Outerwear"
           }
         },
         "cat_shoes": {
           "type": "category",
           "settings": {
-            "title": "Shoes",
-            "link": "/collections/shoes"
+            "title": "Shoes"
           }
         }
       },
@@ -72,13 +137,15 @@
         "heading": "Shop by Category"
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "campaign_banner": {
+      "type": "campaign-banner",
       "settings": {
-        "eyebrow": "The New Edit",
-        "heading": "Signature Arrivals",
-        "products_to_show": 4,
-        "view_all_label": "Shop All Arrivals"
+        "eyebrow": "Autumn & Resort 2027",
+        "heading": "Dressed for",
+        "heading_italic": "Candlelit Evenings",
+        "subtitle": "Luminous liquid satins, hand-draped bias hems, and signature deep burgundy silhouettes crafted to linger long after dusk.",
+        "cta_label": "Shop Evening Edit",
+        "collection_handle": "dresses"
       }
     },
     "editorial_story": {
@@ -88,8 +155,55 @@
         "heading": "Crafted in Sunlit Neutrals & Signature Burgundy",
         "body": "Born from an appreciation for romantic drapery and unhurried tailoring, Willa Grey Boutique curates investment silhouettes meant to move effortlessly from sunlit afternoons to candlelit evenings.",
         "quote": "Dressing well should feel like poetry—fluid, tactile, and unmistakably your own.",
-        "cta_label": "Read Our Story",
-        "cta_link": "/pages/about"
+        "cta_label": "Read Our Story"
+      }
+    },
+    "lookbook_strip": {
+      "type": "lookbook-strip",
+      "blocks": {
+        "look_1": {
+          "type": "look",
+          "settings": {
+            "caption": "Look 01 · Camille Silk Midi",
+            "cta_label": "Shop the Look",
+            "collection_handle": "dresses"
+          }
+        },
+        "look_2": {
+          "type": "look",
+          "settings": {
+            "caption": "Look 02 · Margaux Satin Wrap",
+            "cta_label": "Shop the Look",
+            "collection_handle": "dresses"
+          }
+        },
+        "look_3": {
+          "type": "look",
+          "settings": {
+            "caption": "Look 03 · Rivoli Wide-Leg Denim",
+            "cta_label": "Shop the Look",
+            "collection_handle": "denim"
+          }
+        },
+        "look_4": {
+          "type": "look",
+          "settings": {
+            "caption": "Look 04 · Celine Satin Mule",
+            "cta_label": "Shop the Look",
+            "collection_handle": "shoes"
+          }
+        }
+      },
+      "block_order": [
+        "look_1",
+        "look_2",
+        "look_3",
+        "look_4"
+      ],
+      "settings": {
+        "eyebrow": "@willagreyboutique",
+        "heading": "The July 2027 Lookbook",
+        "view_all_label": "Explore All Looks"
       }
     },
     "newsletter_waitlist": {
@@ -104,9 +218,13 @@
   },
   "order": [
     "hero_editorial",
-    "category_grid",
+    "boutique_pillars",
     "featured_collection",
+    "editorial_diptych",
+    "category_grid",
+    "campaign_banner",
     "editorial_story",
+    "lookbook_strip",
     "newsletter_waitlist"
   ]
 }

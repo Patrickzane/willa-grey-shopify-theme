@@ -1,13 +1,13 @@
 {%- if section.settings.text != blank -%}
   <div class="wg-announcement" role="region" aria-label="Announcement">
     <div class="wg-container wg-announcement__inner">
-      {%- if section.settings.link != blank -%}
-        <a href="{{ section.settings.link }}" class="wg-announcement__link">
-          {{ section.settings.text | escape }}
-        </a>
-      {%- else -%}
-        <span>{{ section.settings.text | escape }}</span>
+      {%- assign announcement_href = section.settings.link -%}
+      {%- if announcement_href == blank -%}
+        {%- assign announcement_href = routes.collections_url | append: '/dresses' -%}
       {%- endif -%}
+      <a href="{{ announcement_href }}" class="wg-announcement__link">
+        {{ section.settings.text | escape }}
+      </a>
     </div>
   </div>
 {%- endif -%}

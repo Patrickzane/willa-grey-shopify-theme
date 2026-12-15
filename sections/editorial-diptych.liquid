@@ -1,0 +1,134 @@
+<section class="wg-diptych">
+  <div class="wg-container wg-diptych__wrap">
+    <div class="wg-diptych__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign fallback_asset = 'wg-diptych-romance.jpg'
+          if forloop.index == 2
+            assign fallback_asset = 'wg-diptych-tailoring.jpg'
+          endif
+
+          assign panel_href = block.settings.link
+          if panel_href == blank and block.settings.collection_handle != blank
+            assign handle_slug = block.settings.collection_handle | handleize
+            if handle_slug != blank
+              assign panel_href = routes.collections_url | append: '/' | append: handle_slug
+            endif
+          endif
+          if panel_href == blank
+            assign panel_href = routes.all_products_collection_url
+          endif
+        -%}
+        <a href="{{ panel_href }}" class="wg-diptych__card" {{ block.shopify_attributes }}>
+          <div class="wg-diptych__media">
+            {%- if block.settings.image != blank -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 1080 }}"
+                alt="{{ block.settings.title | escape }}"
+                width="1080"
+                height="1440"
+                loading="lazy"
+                class="wg-diptych__img"
+              >
+            {%- else -%}
+              <img
+                src="{{ fallback_asset | asset_url }}"
+                alt="{{ block.settings.title | escape }}"
+                width="1080"
+                height="1440"
+                loading="lazy"
+                class="wg-diptych__img"
+              >
+            {%- endif -%}
+            <div class="wg-diptych__scrim"></div>
+          </div>
+          <div class="wg-diptych__caption">
+            {%- if block.settings.eyebrow != blank -%}
+              <p class="wg-eyebrow wg-diptych__eyebrow">{{ block.settings.eyebrow | escape }}</p>
+            {%- endif -%}
+            <h3 class="wg-diptych__title">{{ block.settings.title | escape }}</h3>
+            {%- if block.settings.cta_label != blank -%}
+              <span class="wg-diptych__cta">
+                {{ block.settings.cta_label | escape }} {% render 'icon', name: 'arrow' %}
+              </span>
+            {%- endif -%}
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial Diptych",
+  "max_blocks": 2,
+  "blocks": [
+    {
+      "type": "panel",
+      "name": "Campaign Panel",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Campaign Portrait"
+        },
+        {
+          "type": "text",
+          "id": "eyebrow",
+          "label": "Eyebrow",
+          "default": "Evening Capsule"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Heading",
+          "default": "The Burgundy Silk Edit"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "CTA Label",
+          "default": "Explore Dresses"
+        },
+        {
+          "type": "text",
+          "id": "collection_handle",
+          "label": "Default Collection Handle",
+          "default": "dresses"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom Link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial Diptych",
+      "blocks": [
+        {
+          "type": "panel",
+          "settings": {
+            "eyebrow": "Evening Capsule",
+            "title": "The Burgundy Silk Edit",
+            "cta_label": "Explore Dresses",
+            "collection_handle": "dresses"
+          }
+        },
+        {
+          "type": "panel",
+          "settings": {
+            "eyebrow": "Daytime Tailoring",
+            "title": "Sunlit Linen & Tailoring",
+            "cta_label": "Shop Sets",
+            "collection_handle": "sets"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

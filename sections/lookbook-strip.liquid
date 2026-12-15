@@ -1,0 +1,175 @@
+<section class="wg-section wg-section--padded wg-section--surface">
+  <div class="wg-container">
+    <div class="wg-section-head">
+      <div>
+        <p class="wg-eyebrow">{{ section.settings.eyebrow | default: '@willagreyboutique' | escape }}</p>
+        <h2 class="wg-heading">{{ section.settings.heading | default: 'The July 2027 Lookbook' | escape }}</h2>
+      </div>
+      <a href="{{ routes.collections_url }}" class="wg-text-link">
+        {{ section.settings.view_all_label | default: 'Explore All Looks' | escape }} {% render 'icon', name: 'arrow' %}
+      </a>
+    </div>
+
+    <div class="wg-lookbook__grid">
+      {%- for block in section.blocks -%}
+        {%- liquid
+          assign fallback_asset = 'wg-prod-camille-taupe.jpg'
+          assign default_handle = 'dresses'
+          case forloop.index
+            when 1
+              assign fallback_asset = 'wg-prod-camille-taupe.jpg'
+              assign default_handle = 'dresses'
+            when 2
+              assign fallback_asset = 'wg-prod-margaux-burgundy.jpg'
+              assign default_handle = 'dresses'
+            when 3
+              assign fallback_asset = 'wg-prod-denim-indigo.jpg'
+              assign default_handle = 'denim'
+            when 4
+              assign fallback_asset = 'wg-prod-shoes-champagne.jpg'
+              assign default_handle = 'shoes'
+          endcase
+
+          assign look_href = block.settings.link
+          if look_href == blank
+            assign active_handle = block.settings.collection_handle | default: default_handle | handleize
+            if active_handle != blank
+              assign look_href = routes.collections_url | append: '/' | append: active_handle
+            else
+              assign look_href = routes.all_products_collection_url
+            endif
+          endif
+        -%}
+        <a href="{{ look_href }}" class="wg-lookbook__item" {{ block.shopify_attributes }}>
+          <div class="wg-lookbook__media">
+            {%- if block.settings.image != blank -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 960 }}"
+                alt="{{ block.settings.caption | escape }}"
+                width="960"
+                height="1280"
+                loading="lazy"
+              >
+            {%- else -%}
+              <img
+                src="{{ fallback_asset | asset_url }}"
+                alt="{{ block.settings.caption | escape }}"
+                width="960"
+                height="1280"
+                loading="lazy"
+              >
+            {%- endif -%}
+            <div class="wg-lookbook__overlay">
+              <span class="wg-lookbook__caption">{{ block.settings.caption | escape }}</span>
+              <span class="wg-lookbook__cta">
+                {{ block.settings.cta_label | default: 'Shop the Look' | escape }} {% render 'icon', name: 'arrow' %}
+              </span>
+            </div>
+          </div>
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial Lookbook Strip",
+  "max_blocks": 4,
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow",
+      "default": "@willagreyboutique"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The July 2027 Lookbook"
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "Header Link Label",
+      "default": "Explore All Looks"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "look",
+      "name": "Lookbook Frame",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Lookbook Portrait"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption",
+          "default": "Look 01 · Camille Silk Midi"
+        },
+        {
+          "type": "text",
+          "id": "cta_label",
+          "label": "Hover CTA",
+          "default": "Shop the Look"
+        },
+        {
+          "type": "text",
+          "id": "collection_handle",
+          "label": "Default Collection Handle",
+          "default": "dresses"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Custom Link (optional)"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial Lookbook Strip",
+      "blocks": [
+        {
+          "type": "look",
+          "settings": {
+            "caption": "Look 01 · Camille Silk Midi",
+            "cta_label": "Shop the Look",
+            "collection_handle": "dresses"
+          }
+        },
+        {
+          "type": "look",
+          "settings": {
+            "caption": "Look 02 · Margaux Satin Wrap",
+            "cta_label": "Shop the Look",
+            "collection_handle": "dresses"
+          }
+        },
+        {
+          "type": "look",
+          "settings": {
+            "caption": "Look 03 · Rivoli Wide-Leg Denim",
+            "cta_label": "Shop the Look",
+            "collection_handle": "denim"
+          }
+        },
+        {
+          "type": "look",
+          "settings": {
+            "caption": "Look 04 · Celine Satin Mule",
+            "cta_label": "Shop the Look",
+            "collection_handle": "shoes"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -47,7 +47,12 @@
             assign block_link = block.settings.collection.url
           endif
           if block_link == blank
-            assign block_link = routes.all_products_collection_url
+            assign title_slug = block.settings.title | handleize
+            if title_slug != blank
+              assign block_link = routes.collections_url | append: '/' | append: title_slug
+            else
+              assign block_link = routes.all_products_collection_url
+            endif
           endif
         -%}
         <a href="{{ block_link }}" class="wg-cat-card" {{ block.shopify_attributes }}>
@@ -149,12 +154,12 @@
     {
       "name": "Category Showcase",
       "blocks": [
-        { "type": "category", "settings": { "title": "Dresses", "link": "/collections/dresses" } },
-        { "type": "category", "settings": { "title": "Tops", "link": "/collections/tops" } },
-        { "type": "category", "settings": { "title": "Denim", "link": "/collections/denim" } },
-        { "type": "category", "settings": { "title": "Sets", "link": "/collections/sets" } },
-        { "type": "category", "settings": { "title": "Outerwear", "link": "/collections/outerwear" } },
-        { "type": "category", "settings": { "title": "Shoes", "link": "/collections/shoes" } }
+        { "type": "category", "settings": { "title": "Dresses" } },
+        { "type": "category", "settings": { "title": "Tops" } },
+        { "type": "category", "settings": { "title": "Denim" } },
+        { "type": "category", "settings": { "title": "Sets" } },
+        { "type": "category", "settings": { "title": "Outerwear" } },
+        { "type": "category", "settings": { "title": "Shoes" } }
       ]
     }
   ]
