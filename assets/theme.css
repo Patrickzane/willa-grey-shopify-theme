@@ -423,6 +423,9 @@ textarea {
   grid-template-columns: repeat(4, 1fr);
   gap: clamp(1rem, 2vw, 1.75rem);
 }
+.wg-category-grid--6 {
+  grid-template-columns: repeat(3, 1fr);
+}
 .wg-cat-card {
   display: block;
 }
@@ -1351,6 +1354,80 @@ textarea {
   margin-bottom: 0.45rem;
 }
 
+.wg-about-split {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.wg-pillars-grid,
+.wg-policy-steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 3.5rem;
+}
+.wg-policy-step {
+  padding: 1.75rem;
+  background-color: var(--wg-surface);
+  border: 1px solid var(--wg-border);
+}
+.wg-policy-step h3 {
+  margin: 0 0 0.55rem;
+  font-family: var(--wg-font-serif);
+  font-size: 1.45rem;
+  font-weight: 400;
+}
+.wg-policy-step p:last-child {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--wg-muted);
+}
+
+.wg-policy-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0 2.5rem;
+  font-size: 0.9rem;
+}
+.wg-policy-table th,
+.wg-policy-table td {
+  padding: 1rem 0.75rem;
+  border-bottom: 1px solid var(--wg-border);
+  text-align: left;
+}
+.wg-policy-table th {
+  font-size: 0.6875rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wg-muted);
+  font-weight: 500;
+}
+
+.wg-contact-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+.wg-concierge-cards {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--wg-border);
+}
+.wg-concierge-item p:last-child {
+  margin: 0;
+  color: var(--wg-ink);
+  font-size: 0.95rem;
+}
+.wg-contact-panel {
+  padding: clamp(1.5rem, 3.5vw, 2.5rem);
+  background-color: var(--wg-surface);
+  border: 1px solid var(--wg-border);
+}
+
 .wg-cart-page__form {
   display: grid;
   grid-template-columns: 1fr 340px;
@@ -1512,13 +1589,16 @@ textarea {
     display: inline-flex;
   }
   .wg-category-grid,
+  .wg-category-grid--6,
   .wg-product-grid--4 {
     grid-template-columns: repeat(2, 1fr);
   }
   .wg-product-grid--3 {
     grid-template-columns: repeat(2, 1fr);
   }
-  .wg-story {
+  .wg-story,
+  .wg-about-split,
+  .wg-contact-grid {
     grid-template-columns: 1fr;
   }
   .wg-pdp__layout {
@@ -1581,7 +1661,9 @@ textarea {
   .wg-newsletter-input-wrap,
   .wg-search-form,
   .wg-password-gate__row,
-  .wg-form-row--2 {
+  .wg-form-row--2,
+  .wg-pillars-grid,
+  .wg-policy-steps {
     flex-direction: column;
     grid-template-columns: 1fr;
   }

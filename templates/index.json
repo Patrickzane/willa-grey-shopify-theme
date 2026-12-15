@@ -30,6 +30,13 @@
             "link": "/collections/tops"
           }
         },
+        "cat_denim": {
+          "type": "category",
+          "settings": {
+            "title": "Denim",
+            "link": "/collections/denim"
+          }
+        },
         "cat_sets": {
           "type": "category",
           "settings": {
@@ -43,13 +50,22 @@
             "title": "Outerwear",
             "link": "/collections/outerwear"
           }
+        },
+        "cat_shoes": {
+          "type": "category",
+          "settings": {
+            "title": "Shoes",
+            "link": "/collections/shoes"
+          }
         }
       },
       "block_order": [
         "cat_dresses",
         "cat_tops",
+        "cat_denim",
         "cat_sets",
-        "cat_outerwear"
+        "cat_outerwear",
+        "cat_shoes"
       ],
       "settings": {
         "eyebrow": "Curated Wardrobe",

@@ -10,26 +10,44 @@
       </a>
     </div>
 
-    <div class="wg-category-grid">
+    <div class="wg-category-grid{% if section.blocks.size > 4 %} wg-category-grid--6{% endif %}">
       {%- for block in section.blocks -%}
         {%- liquid
+          assign title_lower = block.settings.title | downcase
           assign fallback_asset = 'wg-cat-dresses.jpg'
-          case forloop.index
-            when 1
-              assign fallback_asset = 'wg-cat-dresses.jpg'
-            when 2
-              assign fallback_asset = 'wg-cat-tops.jpg'
-            when 3
-              assign fallback_asset = 'wg-cat-sets.jpg'
-            when 4
-              assign fallback_asset = 'wg-cat-outerwear.jpg'
-          endcase
+          if title_lower contains 'top'
+            assign fallback_asset = 'wg-cat-tops.jpg'
+          elsif title_lower contains 'denim'
+            assign fallback_asset = 'wg-cat-denim.jpg'
+          elsif title_lower contains 'set'
+            assign fallback_asset = 'wg-cat-sets.jpg'
+          elsif title_lower contains 'outerwear' or title_lower contains 'coat'
+            assign fallback_asset = 'wg-cat-outerwear.jpg'
+          elsif title_lower contains 'shoe' or title_lower contains 'heel'
+            assign fallback_asset = 'wg-cat-shoes.jpg'
+          else
+            case forloop.index
+              when 1
+                assign fallback_asset = 'wg-cat-dresses.jpg'
+              when 2
+                assign fallback_asset = 'wg-cat-tops.jpg'
+              when 3
+                assign fallback_asset = 'wg-cat-denim.jpg'
+              when 4
+                assign fallback_asset = 'wg-cat-sets.jpg'
+              when 5
+                assign fallback_asset = 'wg-cat-outerwear.jpg'
+              when 6
+                assign fallback_asset = 'wg-cat-shoes.jpg'
+            endcase
+          endif
+
           assign block_link = block.settings.link
           if block_link == blank and block.settings.collection != blank
             assign block_link = block.settings.collection.url
           endif
           if block_link == blank
-            assign block_link = '/collections/all'
+            assign block_link = routes.all_products_collection_url
           endif
         -%}
         <a href="{{ block_link }}" class="wg-cat-card" {{ block.shopify_attributes }}>
@@ -83,7 +101,7 @@
 {% schema %}
 {
   "name": "Category Showcase",
-  "max_blocks": 4,
+  "max_blocks": 6,
   "settings": [
     {
       "type": "text",
@@ -133,8 +151,10 @@
       "blocks": [
         { "type": "category", "settings": { "title": "Dresses", "link": "/collections/dresses" } },
         { "type": "category", "settings": { "title": "Tops", "link": "/collections/tops" } },
+        { "type": "category", "settings": { "title": "Denim", "link": "/collections/denim" } },
         { "type": "category", "settings": { "title": "Sets", "link": "/collections/sets" } },
-        { "type": "category", "settings": { "title": "Outerwear", "link": "/collections/outerwear" } }
+        { "type": "category", "settings": { "title": "Outerwear", "link": "/collections/outerwear" } },
+        { "type": "category", "settings": { "title": "Shoes", "link": "/collections/shoes" } }
       ]
     }
   ]

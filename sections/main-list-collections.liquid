@@ -7,9 +7,24 @@
       </div>
     </div>
 
-    <div class="wg-category-grid">
+    <div class="wg-category-grid wg-category-grid--6">
       {%- for collection in collections -%}
         {%- unless collection.handle == 'frontpage' -%}
+          {%- liquid
+            assign col_handle = collection.handle | downcase
+            assign col_fallback = 'wg-cat-dresses.jpg'
+            if col_handle contains 'top'
+              assign col_fallback = 'wg-cat-tops.jpg'
+            elsif col_handle contains 'denim'
+              assign col_fallback = 'wg-cat-denim.jpg'
+            elsif col_handle contains 'set'
+              assign col_fallback = 'wg-cat-sets.jpg'
+            elsif col_handle contains 'outerwear'
+              assign col_fallback = 'wg-cat-outerwear.jpg'
+            elsif col_handle contains 'shoe'
+              assign col_fallback = 'wg-cat-shoes.jpg'
+            endif
+          -%}
           <a href="{{ collection.url }}" class="wg-cat-card">
             <div class="wg-cat-card__media">
               {%- if collection.image != blank -%}
@@ -30,7 +45,7 @@
                 >
               {%- else -%}
                 <img
-                  src="{{ 'wg-cat-dresses.jpg' | asset_url }}"
+                  src="{{ col_fallback | asset_url }}"
                   alt="{{ collection.title | escape }}"
                   width="960"
                   height="1280"

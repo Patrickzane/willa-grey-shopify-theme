@@ -1,27 +1,191 @@
+{%- assign handle_lower = page.handle | downcase -%}
+
 <section class="wg-section wg-section--padded">
-  <div class="wg-container wg-page-narrow">
-    <p class="wg-eyebrow">Willa Grey Boutique</p>
-    <h1 class="wg-collection-title">{{ page.title | escape }}</h1>
-    <div class="wg-page-content rte">
-      {%- if page.content != blank -%}
-        {{ page.content }}
-      {%- else -%}
-        {%- assign handle_lower = page.handle | downcase -%}
-        {%- if handle_lower contains 'shipping' -%}
-          <p>All orders placed through Willa Grey Boutique are thoughtfully wrapped in archival tissue and dispatched from our fulfillment studio within 1&ndash;2 business days.</p>
-          <h3>Domestic Delivery</h3>
-          <p>Complimentary standard shipping is offered on all orders over ${{ settings.free_shipping_threshold | default: 250 }}. Express 2-day delivery is available at checkout.</p>
-        {%- elsif handle_lower contains 'return' -%}
-          <p>We want every Willa Grey silhouette to feel effortless in your wardrobe. Unworn items with original tags and garment seals intact are eligible for return or exchange within 14 days of delivery.</p>
-          <h3>How to Initiate a Return</h3>
-          <p>Visit our Client Concierge page with your order number and our styling team will provide a prepaid return label within 24 hours.</p>
-        {%- else -%}
-          <p>Willa Grey Boutique was founded with a quiet ambition: to bring fluid, romantic silhouettes and heirloom-quality fabrics to the modern wardrobe.</p>
-          <p>Launching in July 2027, our seasonal edits pair luminous ivory and warm taupe tailoring with signature deep burgundy evening pieces designed to linger in your closet for years.</p>
-        {%- endif -%}
-      {%- endif -%}
+  {%- if page.content != blank -%}
+    <div class="wg-container wg-page-narrow">
+      <p class="wg-eyebrow">Willa Grey Boutique</p>
+      <h1 class="wg-collection-title">{{ page.title | escape }}</h1>
+      <div class="wg-page-content rte">{{ page.content }}</div>
     </div>
-  </div>
+
+  {%- elsif handle_lower contains 'contact' -%}
+    <div class="wg-container">
+      <div class="wg-contact-grid">
+        <div>
+          <p class="wg-eyebrow">Client Concierge</p>
+          <h1 class="wg-collection-title">{{ page.title | default: 'Contact Us' }}</h1>
+          <p class="wg-page-lead">
+            For private styling guidance, garment measurements, order inquiries, or press previews ahead of our July 2027 opening, write to our atelier concierge.
+          </p>
+          <div class="wg-concierge-cards">
+            <div class="wg-concierge-item">
+              <p class="wg-eyebrow">Atelier Hours</p>
+              <p>Monday &ndash; Friday, 9:00 AM &ndash; 6:00 PM EST</p>
+            </div>
+            <div class="wg-concierge-item">
+              <p class="wg-eyebrow">Response Time</p>
+              <p>Dedicated concierge replies within 24 business hours.</p>
+            </div>
+            <div class="wg-concierge-item">
+              <p class="wg-eyebrow">Private Appointments</p>
+              <p>Virtual fit consultations available upon request.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="wg-contact-panel">
+          {%- form 'contact', id: 'PageContactForm', class: 'wg-contact-form' -%}
+            {%- if form.posted_successfully? -%}
+              <div class="wg-form-success">{{ 'contact.success' | t }}</div>
+            {%- elsif form.errors -%}
+              <div class="wg-form-error">{{ form.errors | default_errors }}</div>
+            {%- endif -%}
+
+            <div class="wg-form-row wg-form-row--2">
+              <div class="wg-field">
+                <label for="PageContactName">{{ 'contact.name' | t }}</label>
+                <input id="PageContactName" type="text" name="contact[name]" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}" required class="wg-input">
+              </div>
+              <div class="wg-field">
+                <label for="PageContactEmail">{{ 'contact.email' | t }}</label>
+                <input id="PageContactEmail" type="email" name="contact[email]" value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" required class="wg-input">
+              </div>
+            </div>
+
+            <div class="wg-field">
+              <label for="PageContactSubject">{{ 'contact.subject' | t }}</label>
+              <input id="PageContactSubject" type="text" name="contact[subject]" placeholder="Sizing, Order Support, or Press" class="wg-input">
+            </div>
+
+            <div class="wg-field">
+              <label for="PageContactMessage">{{ 'contact.message' | t }}</label>
+              <textarea id="PageContactMessage" name="contact[body]" rows="5" required class="wg-input wg-textarea">{{ form.body }}</textarea>
+            </div>
+
+            <button type="submit" class="wg-btn wg-btn--primary">{{ 'contact.submit' | t }}</button>
+          {%- endform -%}
+        </div>
+      </div>
+    </div>
+
+  {%- elsif handle_lower contains 'shipping' -%}
+    <div class="wg-container wg-page-narrow">
+      <p class="wg-eyebrow">Client Care &amp; Fulfillment</p>
+      <h1 class="wg-collection-title">{{ page.title | default: 'Shipping & Delivery' }}</h1>
+      <p class="wg-page-lead">
+        Every Willa Grey piece is steamed, wrapped in acid-free archival tissue, and boxed in our signature ivory keepsake packaging within 1&ndash;2 business days.
+      </p>
+
+      <table class="wg-policy-table">
+        <thead>
+          <tr>
+            <th>Service Tier</th>
+            <th>Estimated Transit</th>
+            <th>Rate</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Complimentary Standard</strong></td>
+            <td>3&ndash;5 Business Days</td>
+            <td>Free over ${{ settings.free_shipping_threshold | default: 250 }} (otherwise $15)</td>
+          </tr>
+          <tr>
+            <td><strong>Express Courier</strong></td>
+            <td>2 Business Days</td>
+            <td>$28 Flat Rate</td>
+          </tr>
+          <tr>
+            <td><strong>International Priority</strong></td>
+            <td>5&ndash;8 Business Days</td>
+            <td>Calculated at Checkout</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="wg-page-content">
+        <h3>Dispatch &amp; Tracking</h3>
+        <p>Orders placed before 1:00 PM EST Monday through Friday ship the same afternoon. Once dispatched, you will receive an automated tracking link via email.</p>
+        <h3>Duties &amp; Signatures</h3>
+        <p>All orders exceeding $400 include complimentary signature-required delivery protection for peace of mind.</p>
+      </div>
+    </div>
+
+  {%- elsif handle_lower contains 'return' -%}
+    <div class="wg-container wg-page-narrow">
+      <p class="wg-eyebrow">Client Care &amp; Exchanges</p>
+      <h1 class="wg-collection-title">{{ page.title | default: 'Returns & Exchanges' }}</h1>
+      <p class="wg-page-lead">
+        We want every silhouette to feel effortless in your wardrobe. Unworn garments and footwear with original tags, hygiene ribbons, and dust bags intact may be returned or exchanged within 14 days of delivery.
+      </p>
+
+      <div class="wg-policy-steps">
+        <div class="wg-policy-step">
+          <p class="wg-eyebrow">Step 01</p>
+          <h3>Request Label</h3>
+          <p>Submit your order number through our Client Concierge within 14 days of receipt.</p>
+        </div>
+        <div class="wg-policy-step">
+          <p class="wg-eyebrow">Step 02</p>
+          <h3>Complimentary Exchange</h3>
+          <p>Need another size or shade? Instant size exchanges ship free of charge.</p>
+        </div>
+        <div class="wg-policy-step">
+          <p class="wg-eyebrow">Step 03</p>
+          <h3>Prompt Refund</h3>
+          <p>Refunds are credited to your original payment method within 3&ndash;5 business days of inspection.</p>
+        </div>
+      </div>
+
+      <div class="wg-page-content" style="margin-top:2.5rem;">
+        <a href="/pages/contact" class="wg-btn wg-btn--primary">Contact Client Concierge</a>
+      </div>
+    </div>
+
+  {%- else -%}
+    <div class="wg-container">
+      <div class="wg-about-split">
+        <div class="wg-story__media">
+          <img
+            src="{{ 'wg-story-atelier.jpg' | asset_url }}"
+            alt="Willa Grey Boutique Atelier"
+            width="1400"
+            height="1050"
+            loading="eager"
+          >
+        </div>
+        <div>
+          <p class="wg-eyebrow">The Atelier &middot; Launching July 2027</p>
+          <h1 class="wg-collection-title">Modern Romance, Woven in Quiet Light</h1>
+          <p class="wg-page-lead" style="margin-bottom:1.25rem;">
+            Willa Grey Boutique was founded with a quiet ambition: to create fluid, feminine silhouettes crafted from luminous natural fibers that move effortlessly from sunlit afternoons to candlelit evenings.
+          </p>
+          <p style="color:var(--wg-muted); margin-bottom:2rem;">
+            Rooted in a palette of warm ivory, travertine taupe, and signature deep burgundy, each capsule pairs bias-cut mulberry silks with architectural European linen tailoring.
+          </p>
+          <a href="{{ routes.collections_url }}/dresses" class="wg-btn wg-btn--primary">Explore the Debut Edit</a>
+        </div>
+      </div>
+
+      <div class="wg-pillars-grid">
+        <div class="wg-policy-step">
+          <p class="wg-eyebrow">01 &middot; Materiality</p>
+          <h3>Heirloom Fabrics</h3>
+          <p>19-momme mulberry silk charmeuse, Belgian flax linen, and double-faced virgin wool selected for fluid longevity.</p>
+        </div>
+        <div class="wg-policy-step">
+          <p class="wg-eyebrow">02 &middot; Palette</p>
+          <h3>Sunlit Neutrals</h3>
+          <p>Tonal ivory, champagne, and warm taupe anchored by rich mulberry burgundy for effortless seasonal pairing.</p>
+        </div>
+        <div class="wg-policy-step">
+          <p class="wg-eyebrow">03 &middot; Craft</p>
+          <h3>Modern Romance</h3>
+          <p>French interior seams, delicate bias draping, and unhurried tailoring designed to flatter every occasion.</p>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
 </section>
 
 {% schema %}
